@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anchor">
+<meta name="theme-color" content="#0f1411">
+<title>Anchor Bow Trainer</title>
+<meta name="description" content="Phone app for the Anchor bow sensor. Scores each arrow and says the score out loud.">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#0f1411; --panel:#18201b; --panel2:#202a23; --line:#2c3830; --text:#e9efe9; --dim:#93a297;
+  --accent:#f28c28; --good:#5fd38a; --ok:#e5c44a; --bad:#ef5b4c; --blue:#59a8ff;
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overscroll-behavior:none}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+  padding:calc(10px + var(--safe-t)) 16px 10px;background:rgba(15,20,17,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.18em;font-size:17px}
+.brand b{color:var(--accent)}
+.pill{margin-left:auto;font-size:12px;padding:4px 10px;border-radius:99px;background:var(--panel2);color:var(--dim);white-space:nowrap}
+.pill.on{color:#0f1411;background:var(--good)} .pill.demo,.pill.back{color:#0f1411;background:var(--ok)}
+.bat{display:flex;align-items:center;gap:5px;background:none;border:0;margin:-8px -6px -8px 0;padding:8px 6px;color:var(--dim);font:600 12px/1 inherit;white-space:nowrap}
+.bat svg{width:27px;height:14px;flex:none}
+.bat .bo{fill:none;stroke:currentColor;stroke-width:1.5}
+.bat .bn{fill:currentColor}
+.bat .bf{fill:var(--good)}
+.bat .bz{display:none;fill:var(--good)}
+.bat.none .bf{display:none}
+.bat.ok{color:var(--text)}
+.bat.warn{color:var(--ok)} .bat.warn .bf{fill:var(--ok)}
+.bat.low{color:var(--bad)} .bat.low .bf{fill:var(--bad);animation:batlow 1.2s ease-in-out infinite}
+.bat.chg{color:var(--good)} .bat.chg .bf{display:none} .bat.chg .bz{display:block}
+.bat.full{color:var(--good)}
+@keyframes batlow{50%{opacity:.3}}
+main{padding:14px 14px calc(84px + var(--safe-b));max-width:560px;margin:0 auto}
+.tab{display:none}.tab.show{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#141b16;border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+nav button{flex:1;background:none;border:0;color:var(--dim);font:600 12px/1 inherit;padding:10px 0 12px;display:flex;flex-direction:column;align-items:center;gap:5px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+nav button.sel{color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.label{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
+.big{font-size:34px;font-weight:800;letter-spacing:-.01em}
+.mid{font-size:22px;font-weight:700}
+.sub{font-size:13px;color:var(--dim)}
+.stat{background:var(--panel2);border-radius:12px;padding:10px}
+.stat .v{font-size:20px;font-weight:700;margin-top:3px}
+.stat .v small{font-size:12px;color:var(--dim);font-weight:500}
+canvas{display:block;width:100%}
+.state{font-size:26px;font-weight:800}
+.state.aim{color:var(--good)} .state.shot{color:var(--accent)} .state.move{color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--accent);color:#111;border:0;border-radius:12px;
+  font:700 15px/1 inherit;padding:13px 16px;width:100%}
+.btn.sec{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid #5a2a25}
+.btn:disabled{opacity:.45}
+.btns{display:grid;gap:8px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=text]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:16px inherit}
+.setrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.switch{position:relative;width:50px;height:30px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:var(--panel2);border:1px solid var(--line);border-radius:99px;transition:.2s}
+.switch span:before{content:"";position:absolute;width:24px;height:24px;left:2px;top:2px;background:var(--dim);border-radius:50%;transition:.2s}
+.switch input:checked+span{background:var(--accent)} .switch input:checked+span:before{transform:translateX(20px);background:#111}
+.tips{margin:0;padding-left:18px} .tips li{margin:6px 0}
+.shotlist{display:flex;flex-direction:column;gap:6px}
+.shotitem{display:flex;align-items:center;gap:12px;background:var(--panel2);border-radius:12px;padding:10px 12px}
+.score-dot{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#111;flex:none}
+.muted{color:var(--dim)}
+.navshot{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.navshot button{width:48px;height:44px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:20px}
+.navshot button:disabled{opacity:.3}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.66);display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.sheet{background:var(--panel);border-top-left-radius:20px;border-top-right-radius:20px;padding:20px 18px calc(22px + var(--safe-b));width:100%;max-width:560px;border:1px solid var(--line)}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.on{background:var(--accent)}
+.calbig{font-size:64px;font-weight:800;line-height:1;text-align:center;color:var(--accent);margin:6px 0 2px;min-height:4px}
+.bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+.note{font-size:13px;color:var(--dim);background:var(--panel2);border-radius:10px;padding:10px;margin-top:8px}
+select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:16px inherit;-webkit-appearance:none;appearance:none}
+input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font:16px inherit}
+.fld{margin-bottom:10px}.fld label{display:block;font-size:12px;color:var(--dim);margin-bottom:4px}
+.phasebar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:10px 0 6px}
+.phasebar i{display:grid;place-items:center;font:700 11px/1 inherit;color:#111;min-width:4px;font-style:normal;white-space:nowrap;overflow:hidden}
+.phaselegend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px}
+.phaselegend b{display:block;font-size:15px;color:var(--text)}
+.ctable{width:100%;border-collapse:collapse;font-size:14px}.ctable td,.ctable th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+.ctable td:first-child,.ctable th:first-child{text-align:left;color:var(--dim);font-weight:500}
+.crow{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.crow:last-child{border-bottom:0}.crow span:first-child{color:var(--dim)}
+.toast{position:fixed;left:12px;right:12px;margin:0 auto;width:fit-content;max-width:500px;top:calc(56px + var(--safe-t));text-align:center;background:var(--accent);color:#111;font-weight:700;
+  padding:9px 16px;border-radius:16px;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.toast.show{opacity:1}
+.toast.low{top:auto;bottom:calc(76px + var(--safe-b))}
+textarea{width:100%;height:120px;background:var(--panel2);border:1px solid var(--line);color:var(--dim);border-radius:10px;padding:8px;font:11px/1.3 ui-monospace,Menlo,monospace;resize:none;white-space:pre;overflow:auto}
+textarea:not([readonly]){font-size:16px;color:var(--text)}
+.guide{border-color:var(--accent)}
+.linklist{font-size:13px;color:var(--dim)} .linklist div{padding:7px 0;border-top:1px solid var(--line)}
+.tapbar{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:#111;font:700 14px/1.3 inherit;padding:11px 14px;margin-bottom:12px;text-align:center}
+.guide ol,#calText ol{margin:6px 0 0;padding-left:20px}.guide li,#calText li{margin:5px 0}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:#3b3418;color:var(--ok);margin:6px 6px 0 0}
+.fix{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:14px}
+.sb{display:grid;grid-template-columns:62px 1fr 28px;gap:8px;align-items:center;font-size:13px;margin-top:8px;color:var(--dim)}
+.sb i{display:block;height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
+.sb i b{display:block;height:100%;border-radius:4px}
+.sb span:last-child{text-align:right;color:var(--text);font-weight:700}
+@keyframes pop{0%{transform:scale(.94)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+.pop{animation:pop .45s ease}
+@media (prefers-reduced-motion:reduce){.pop{animation:none} .bat.low .bf{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>A</b>NCHOR</div>
+  <div class="pill" id="conn">Offline</div>
+  <button class="bat none" id="bat" aria-label="Sensor battery: no reading">
+    <svg viewBox="0 0 28 14" aria-hidden="true"><rect class="bo" x="1" y="1" width="23" height="12" rx="3"/><rect class="bn" x="25" y="4.5" width="2.5" height="5" rx="1"/><rect class="bf" id="batFill" x="3.5" y="3.5" width="18" height="7" rx="1.2"/><path class="bz" d="M14.4 2.2 8.6 7.7h3.3l-1.3 4.1 5.8-5.5h-3.3z"/></svg>
+    <span id="batTxt">--</span>
+  </button>
+</header>
+
+<main>
+<button class="tapbar" id="tapBar" style="display:none"></button>
+<!-- LIVE -->
+<section class="tab show" id="tab-live">
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <div class="label">Status</div>
+        <div class="state move" id="liveState">Waiting</div>
+        <div class="sub" id="liveSub"></div>
+      </div>
+      <div style="text-align:right">
+        <div class="label">Last shot</div>
+        <div class="big" id="liveLast">--</div>
+      </div>
+    </div>
+  </div>
+  <div class="card guide" id="guide" style="display:none">
+    <div class="mid" id="guideTitle"></div>
+    <div class="sub" id="guideText" style="margin-top:4px"></div>
+    <div class="btns" style="margin-top:10px">
+      <button class="btn" id="guideBtn" style="display:none"></button>
+      <button class="btn sec" id="guideBtn2" style="display:none"></button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="setrow"><span class="label">Live aim</span><span class="sub" id="scopeScale"></span></div>
+    <canvas id="scope" height="300"></canvas>
+  </div>
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <div class="label">Level (cant)</div>
+      <canvas id="level" height="90"></canvas>
+      <div class="mid" id="cantTxt" style="text-align:center">--</div>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="label">Bow angle</div>
+      <canvas id="incl" height="90"></canvas>
+      <div class="mid" id="incTxt" style="text-align:center">--</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOT -->
+<section class="tab" id="tab-shot">
+  <div id="shotEmpty" class="card muted"></div>
+  <div id="shotView" style="display:none">
+    <div class="navshot">
+      <button id="prevShot" aria-label="Shot before">&#8249;</button>
+      <div style="text-align:center"><div class="mid" id="shotTitle">Shot</div><div class="sub" id="shotTime"></div></div>
+      <button id="nextShot" aria-label="Shot after">&#8250;</button>
+    </div>
+    <div class="card" id="resultCard">
+      <div class="row">
+        <canvas id="scoreRing" style="width:112px;height:112px;flex:none" width="224" height="224"></canvas>
+        <div style="min-width:0">
+          <div class="big" id="scoreWord" style="font-size:28px">--</div>
+          <div class="sub" id="scoreSub"></div>
+          <div id="badges"></div>
+        </div>
+      </div>
+      <div class="fix" id="fixLine"></div>
+      <div id="subBars"></div>
+    </div>
+    <div class="card">
+      <div class="setrow"><span class="label">Aim trace</span><span class="sub" id="traceScale"></span></div>
+      <canvas id="trace" height="330"></canvas>
+      <div class="sub" style="margin-top:6px">
+        <span style="color:#b48cff">&#9679;</span> draw &nbsp;
+        <span style="color:var(--blue)">&#9679;</span> settle &nbsp;
+        <span style="color:var(--good)">&#9679;</span> aim &nbsp;
+        <span style="color:var(--accent)">&#9679;</span> release &nbsp;
+        <span style="color:#fff">&#10005;</span> pointed here at the shot
+      </div>
+    </div>
+    <div class="grid2" id="metrics" style="margin-bottom:12px"></div>
+    <div class="card" id="phaseCard">
+      <div class="setrow"><span class="label">Shot cycle</span><span class="sub" id="cycleTxt"></span></div>
+      <div class="phasebar" id="phaseBar"></div>
+      <div class="phaselegend" id="phaseLegend"></div>
+      <canvas id="timeline" height="130" style="margin-top:12px"></canvas>
+      <div class="sub" style="margin-top:4px">Bow movement speed through the shot. The line at 0 is the arrow leaving.</div>
+    </div>
+    <div class="card">
+      <div class="label">Coach</div>
+      <ul class="tips" id="tips"></ul>
+    </div>
+    <div class="btns" style="margin-bottom:12px"><button class="btn danger" id="delShot">Delete this shot</button></div>
+  </div>
+</section>
+
+<!-- SESSION -->
+<section class="tab" id="tab-session">
+  <div class="card guide" id="sessBack" style="display:none">
+    <div class="sub" style="margin-bottom:8px">You are looking at an older session.</div>
+    <button class="btn" id="sessBackBtn">Back to the current session</button>
+  </div>
+  <div class="card">
+    <div class="setrow"><span class="label" id="sessTitle">This session</span><span class="sub" id="sessDate"></span></div>
+    <div class="grid3">
+      <div class="stat"><div class="label">Shots</div><div class="v" id="sShots">0</div></div>
+      <div class="stat"><div class="label">Avg score</div><div class="v" id="sAvg">--</div></div>
+      <div class="stat"><div class="label">Best</div><div class="v" id="sBest">--</div></div>
+      <div class="stat"><div class="label">Hold float</div><div class="v" id="sWob">--</div></div>
+      <div class="stat"><div class="label">Release</div><div class="v" id="sRel">--</div></div>
+      <div class="stat"><div class="label">Hold time</div><div class="v" id="sHt">--</div></div>
+    </div>
+    <div class="sub" id="bestLine" style="margin-top:10px"></div>
+    <div class="fld" id="sessBowRow" style="margin:10px 0 0;display:none"><label for="sessBow">Show shots from</label><select id="sessBow"></select></div>
+  </div>
+  <div class="card">
+    <div class="label">Score by shot</div>
+    <canvas id="trend" height="150"></canvas>
+  </div>
+  <div class="card">
+    <div class="setrow"><span class="label">Consistency</span><span class="sub" id="consScore"></span></div>
+    <div id="consRows"></div>
+    <div class="sub" style="margin-top:6px">Average and spread for each phase. A smaller spread means a more repeatable shot.</div>
+  </div>
+  <div class="card">
+    <div class="setrow"><span class="label">Shots</span></div>
+    <div class="shotlist" id="shotList"></div>
+  </div>
+  <div class="btns" style="margin-bottom:12px"><button class="btn sec" id="newSess">Start a new session now</button></div>
+  <div class="card">
+    <div class="label">Your sessions</div>
+    <div class="sub" style="margin:4px 0 10px">Average score of each session. A new session starts by itself after a 3 hour break.</div>
+    <canvas id="progress" height="120" style="display:none;margin-bottom:10px"></canvas>
+    <div class="shotlist" id="histList"></div>
+  </div>
+  <div class="card">
+    <div class="label" style="margin-bottom:8px">Shoot with a friend</div>
+    <div class="sub" style="margin-bottom:10px">Send this session to a friend, or load theirs to compare side by side.</div>
+    <div class="grid2">
+      <button class="btn sec" id="shareSess">Share my session</button>
+      <button class="btn sec" id="loadFriend">Load a friend's</button>
+    </div>
+    <input type="file" id="friendFile" accept=".json,application/json" style="display:none">
+    <div id="compareBox" style="margin-top:12px"></div>
+  </div>
+  <div class="btns">
+    <button class="btn sec" id="exportCsv">Export all shots (CSV)</button>
+    <button class="btn sec" id="exportRaw">Export raw sensor data (last 10 s)</button>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section class="tab" id="tab-setup">
+  <div class="card">
+    <div class="label" style="margin-bottom:8px">Sensor</div>
+    <div class="sub" id="connHelp" style="margin-bottom:10px"></div>
+    <div class="note" id="diag" style="margin:0 0 10px">No data yet.</div>
+    <div class="setrow"><span>Sensor battery</span><b id="batInfo">--</b></div>
+    <div class="sub" id="batHelp" style="margin:-2px 0 10px"></div>
+    <div class="btns" style="margin-top:10px">
+      <button class="btn sec" id="connectBtn">Connect</button>
+    </div>
+  </div>
+  <div class="card" id="linkCard">
+    <div class="label" style="margin-bottom:8px">Connection</div>
+    <div class="setrow"><span>Signal</span><b id="sigTxt">--</b></div>
+    <div class="sub" id="sigHelp" style="margin:-2px 0 6px"></div>
+    <div class="setrow"><span>Sensor running for</span><b id="upTxt">--</b></div>
+    <div class="sub" style="margin:12px 0 4px">What happened lately</div>
+    <div class="linklist" id="linkList"></div>
+  </div>
+  <div class="card" id="runCard" style="display:none">
+    <div class="label" style="margin-bottom:8px">Why did it stop?</div>
+    <div class="note" id="runWhy" style="margin:0 0 10px"></div>
+    <div class="linklist" id="runList"></div>
+    <div class="btns"><button class="btn sec" id="reportBtn">Make a report for Claude</button></div>
+  </div>
+  <div class="card">
+    <div class="label" style="margin-bottom:8px">Calibration</div>
+    <div class="sub" id="calInfo" style="margin-bottom:10px"></div>
+    <div class="btns">
+      <button class="btn" id="calBtn">Calibrate mount for this bow</button>
+      <button class="btn sec" id="zeroBtn">Zero gyro (set bow down still)</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="label" style="margin-bottom:8px">Bow</div>
+    <select id="bowSel"></select>
+    <div class="sub" id="bowInfo" style="margin-top:8px"></div>
+    <div class="grid2" style="margin-top:10px">
+      <button class="btn sec" id="bowEdit">Edit bow</button>
+      <button class="btn sec" id="bowAdd">Add a bow</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="setrow"><span>Target distance</span><b id="distTxt"></b></div>
+    <input type="range" id="distIn" min="10" max="80" step="5">
+    <div class="sub">Hold and release numbers are shown in inches at this distance.</div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><div>Say each score out loud</div><div class="sub">The phone says the score and the one thing to fix after every shot. Volume up, ringer switch on.</div></div>
+      <label class="switch"><input type="checkbox" id="soundIn"><span></span></label>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <div><div>Keep the screen on</div><div class="sub" id="awakeTxt"></div></div>
+      <label class="switch"><input type="checkbox" id="awakeIn"><span></span></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="setrow"><span>Shot trigger</span><b id="thrTxt"></b></div>
+    <input type="range" id="thrIn" min="2" max="16" step="0.5">
+    <div class="sub">How hard the jolt must be to count as a shot. Raise it if setting the bow down counts as a shot. Lower it if shots are missed.</div>
+    <div class="note">Strongest jolt in the last 10 seconds: <b id="joltTxt">--</b><br>Shoot once and look here. Set the trigger to about half of what a shot reads.</div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><div>Demo mode</div><div class="sub">Made-up shots, so you can try the app with no sensor. They are not saved.</div></div>
+      <label class="switch"><input type="checkbox" id="demoIn"><span></span></label>
+    </div>
+  </div>
+  <div class="card">
+    <div class="setrow"><span>Your name</span></div>
+    <input type="text" id="nameIn" autocomplete="off" placeholder="Shown when you share a session">
+  </div>
+  <div class="card">
+    <div class="btns">
+      <button class="btn danger" id="clearBtn">Delete all saved shots</button>
+    </div>
+    <div class="sub" style="margin-top:10px">Anchor v3.0, Bluetooth. Shots and calibration are saved on this phone, inside this browser. Another browser keeps its own, so stay with one. Clearing the browser's data deletes them.</div>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button data-tab="live" class="sel"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>Live</button>
+  <button data-tab="shot"><svg viewBox="0 0 24 24"><path d="M3 21l8-8M14 4l6 6-5 1-2 2-2-2 2-2z"/><circle cx="6" cy="18" r="1"/></svg>Shot</button>
+  <button data-tab="session"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Session</button>
+  <button data-tab="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>Setup</button>
+</nav>
+
+<div class="modal" id="calModal">
+  <div class="sheet">
+    <div class="steps"><i id="st1"></i><i id="st2"></i><i id="st3"></i></div>
+    <div class="mid" id="calTitle"></div>
+    <div class="calbig" id="calBig"></div>
+    <div class="sub" id="calText" style="margin:10px 0"></div>
+    <div class="bar"><i id="calBar"></i></div>
+    <div class="fld" id="calDelayRow"><label for="calDelay">Time to get into position after you tap Start</label>
+      <select id="calDelay"><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select></div>
+    <div class="btns">
+      <button class="btn" id="calGo">Start</button>
+      <button class="btn sec" id="calKeep" style="display:none">Keep this result anyway</button>
+      <button class="btn sec" id="calCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="bowModal">
+  <div class="sheet">
+    <div class="mid" id="bowTitle" style="margin-bottom:12px">Bow</div>
+    <div class="fld"><label>Name</label><input type="text" id="bName" placeholder="Hunting rig"></div>
+    <div class="grid2">
+      <div class="fld"><label>Type</label><select id="bType"><option>Compound</option><option>Recurve</option><option>Barebow</option><option>Longbow</option><option>Crossbow</option></select></div>
+      <div class="fld"><label>Draw weight (lb)</label><input type="number" id="bDw" inputmode="decimal"></div>
+      <div class="fld"><label>Draw length (in)</label><input type="number" id="bDl" inputmode="decimal"></div>
+      <div class="fld"><label>Arrow weight (gr)</label><input type="number" id="bAr" inputmode="numeric"></div>
+    </div>
+    <div class="fld"><label>Sight, rest, release, notes</label><input type="text" id="bNotes"></div>
+    <div class="btns">
+      <button class="btn" id="bSave">Save</button>
+      <button class="btn danger" id="bDel">Delete this bow</button>
+      <button class="btn sec" id="bCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="expModal">
+  <div class="sheet">
+    <div class="mid" id="expTitle" style="margin-bottom:6px">Export</div>
+    <div class="sub" id="expSub" style="margin-bottom:10px"></div>
+    <textarea id="expText" readonly spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <div class="btns" style="margin-top:10px">
+      <button class="btn" id="expSave">Save as a file</button>
+      <button class="btn sec" id="expCopy">Copy it all</button>
+      <button class="btn sec" id="expClose">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- constants ---------- */
+const DT = 0.01;              // seconds per frame (sensor sends 100 frames per second)
+const N = 1024;               // frames kept in memory (about 10 s)
+const HOLD_THR = 2.5;           // deg/s; slower than this counts as holding on target
+const R2D = 180 / Math.PI, D2R = Math.PI / 180;
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const m = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / m, a[1] / m, a[2] / m]; };
+const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const scl3 = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+
+/* ---------- storage ---------- */
+function load(k, d) { try { const v = localStorage.getItem("anchor." + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem("anchor." + k, JSON.stringify(v)); } catch (e) {} }
+
+const BT = () => { const b = navigator.bluetooth; return b && b.requestDevice ? b : null; };      // Bluefy on an iPhone has it, and so does Chrome on Android, Windows and Mac. Safari does not
+let PREVIEW = !BT();                              // without it this page can only show the demo
+const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || "") && navigator.maxTouchPoints > 1);
+const S = Object.assign({ dist: 20, thr: 5, sensor: null, sound: true, awake: true,
+  U: [0, 0, -1], F: [1, 0, 0], L: [0, -1, 0], calibrated: false, calDelay: 15 }, load("settings", {}));
+S.demo = PREVIEW;                                 // Demo is a sandbox. It is never left on from last time.
+function saveSettings() { const keep = Object.assign({}, S); delete keep.demo; save("settings", keep); }
+if (!Array.isArray(S.bows) || !S.bows.length) {
+  S.bows = [{ id: "b1", name: "My bow", type: "Compound", dw: "", dl: "", ar: "", notes: "",
+    cal: { U: S.U, F: S.F, L: S.L, calibrated: !!S.calibrated } }];
+  S.activeBow = "b1";
+}
+if (!S.sessBow) S.sessBow = "all";
+let gOff = 0;                  // how far the chips' reading of gravity was from 1 g when this bow was calibrated
+const activeBow = () => S.bows.find(b => b.id === S.activeBow) || S.bows[0];
+const bowName = id => (S.bows.find(b => b.id === id) || {}).name || "Unknown bow";
+function useBow(id) {
+  S.activeBow = id; const b = activeBow();
+  if (!b.cal.calibrated) b.cal = { U: [0, 0, -1], F: [1, 0, 0], L: [0, -1, 0], calibrated: false };   // standard mount until calibrated
+  S.U = b.cal.U; S.F = b.cal.F; S.L = b.cal.L; S.calibrated = b.cal.calibrated;
+  gOff = (b.cal.calibrated && b.cal.g > 0.5 && b.cal.g < 1.5 ? b.cal.g : 1) - 1;
+  saveSettings();
+}
+useBow(activeBow().id);
+
+// Shots, newest last. Demo shots go in a list of their own and are never saved.
+let realShots = load("shots", []), demoShots = [];
+if (!Array.isArray(realShots)) realShots = [];
+let shots = S.demo ? demoShots : realShots;
+function saveShots() {
+  if (S.demo) return;
+  if (realShots.length > 1500) { realShots = realShots.slice(-1500); shots = realShots; }
+  // A phone gives a page only a few megabytes. The aim trace is the bulky part of a shot, so only the newest 120
+  // shots keep theirs, and fewer if the phone still says it is full.
+  for (let keep = 120; keep >= 0; keep -= 60) {
+    for (let k = 0; k < realShots.length - keep; k++) { delete realShots[k].trace; delete realShots[k].spd; }
+    try { localStorage.setItem("anchor.shots", JSON.stringify(realShots)); return; } catch (e) {}
+  }
+  toast("This phone has no room left to save shots. Export them in Session, then delete some.", 7000);
+}
+
+// Sessions are worked out from the shots themselves: a new one starts when 3 hours have passed since the
+// shot before, or where "Start a new session now" was tapped (those times are the marks).
+const SESSION_GAP = 3 * 3600 * 1000;
+let realMarks = load("marks", null), demoMarks = [];
+if (!Array.isArray(realMarks)) { const old = load("sessionStart", null); realMarks = typeof old === "number" ? [old] : []; }
+const marks = () => S.demo ? demoMarks : realMarks;
+function sessionRanges() {       // [first shot, one past the last shot] for every session, oldest first
+  const out = [], mk = marks(); let i0 = 0, mi = 0;
+  for (let i = 1; i <= shots.length; i++) {
+    let cut = i === shots.length;
+    if (!cut) {
+      const a = shots[i - 1].t, b = shots[i].t;
+      while (mi < mk.length && mk[mi] <= a) mi++;
+      cut = b - a > SESSION_GAP || (mi < mk.length && mk[mi] <= b);
+    }
+    if (cut) { out.push([i0, i]); i0 = i; }
+  }
+  return out;
+}
+function rangeOf(i) { return sessionRanges().find(r => i >= r[0] && i < r[1]) || [i, i + 1]; }
+function currentRange() {        // the session the next shot will join, or null when the next shot starts a fresh one
+  if (!shots.length) return null;
+  const last = shots[shots.length - 1].t;
+  if (Date.now() - last > SESSION_GAP || marks().some(m => m > last)) return null;
+  const rs = sessionRanges(); return rs[rs.length - 1];
+}
+let viewSess = null;             // which session the Session tab shows: null is the current one, else its place in sessionRanges()
+function viewedRange() { const rs = sessionRanges(); return viewSess !== null && rs[viewSess] ? rs[viewSess] : currentRange(); }
+function sessionShots() { const r = viewedRange(); return r ? shots.slice(r[0], r[1]).filter(s => S.sessBow === "all" || s.bow === S.sessBow) : []; }
+const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
+const dayWord = t => sameDay(t, Date.now()) ? "Today" : sameDay(t, Date.now() - 864e5) ? "Yesterday" : new Date(t).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
+const timeWord = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+/* ---------- frame buffer ---------- */
+const B = { x: new Float64Array(N), y: new Float64Array(N), sp: new Float32Array(N),
+  cant: new Float32Array(N), inc: new Float32Array(N),
+  ax: new Float32Array(N), ay: new Float32Array(N), az: new Float32Array(N),
+  pk: new Float32Array(N), fl: new Uint8Array(N) };
+let head = 0;                 // total frames received
+let aimX = 0, aimY = 0, spS = 0, stillFrames = 0, lastShotIdx = -1e9;
+let pending = [];             // shots waiting for follow-through frames
+let battery = null, lastFrameAt = -1e9;
+let diagMsg = null, diagAt = -1e9;        // firmware 1.9: how much the readings wobble, and readings each board missed
+let batMsg = null, batMsgAt = -1e9;       // battery details from firmware 1.8 and later: percent, volts, charging or not
+let batFault = "";                         // the wiring fault already shown by itself on this connection
+let batWarned = 0, batSay = "";            // the lowest warning already shown (20 or 10), and a line waiting to be spoken with the next score
+let devStill = false, devDisagree = false, lastSeq = null, dropped = 0, rateCount = 0, rateAt = 0, frameRate = 0;
+let lastZeroIdx = 0, lastRestHint = -1e9;   // the sensor zeros its gyro only while the bow sits still for a moment
+let gapAt = 0;                // first frame after the last break in the data (connecting, or frames lost on the way)
+let lastZk = 0, prevStill = false;   // frame where the sensor last changed its gyro zero
+let weak = null, weakCand = null, weakFloor = 2, weakSaid = 0;   // a jolt under the trigger that looked like a shot
+const ix = k => ((k % N) + N) % N;
+const g = (arr, k) => arr[ix(k)];
+
+/* ---------- creep: the aim slides although the bow does not turn ---------- */
+// A gyro's zero moves while the chip warms up. The sensor sets it again whenever the bow lies still for 1.5 s, but in the
+// hand nothing lies still, and then the aim keeps sliding to one side. So the slide is also worked out here, second by
+// second, from what a hand does not do: turn the bow by the same amount four seconds in a row. For up and down it is
+// simpler: gravity shows what the bow really did, and whatever the gyro says on top of that is slide.
+// The aim path stays as it was measured. This slide comes out of the speed (is he holding?), the calibration and shots
+// with a very short hold. In every other shot analyzeShot() measures it anew, more exactly.
+const creep = { x: 0, y: 0, t: 1e4, xs: [], ys: [] };      // deg/s to the right and up, and seconds since the sensor last set its zero
+function creepZeroed(ago = 0) { creep.x = creep.y = 0; creep.t = ago; creep.xs = []; creep.ys = []; }
+function creepStep() {                    // once a second
+  creep.t++;
+  const e = head - 1, s = e - 100; if (s <= gapAt + 5 || head - lastShotIdx < 160) { creep.xs = []; creep.ys = []; return; }
+  const mx = g(B.x, e) - g(B.x, s), my = g(B.y, e) - g(B.y, s);                // the turn in this second, right and up
+  let wild = false;                       // being drawn, lowered or bumped: says nothing about the zero
+  for (let k = s; k < e; k += 25) if (Math.abs((g(B.x, k + 25) - g(B.x, k)) * 4 - mx) > 4 || Math.abs((g(B.y, k + 25) - g(B.y, k)) * 4 - my) > 4) wild = true;
+  for (let k = s; k <= e; k += 5) if (g(B.pk, k) > 1.6) wild = true;
+  if (wild) { creep.xs = []; creep.ys = []; return; }
+  let zy = my;
+  if (S.calibrated && Math.abs(g(B.cant, e)) < 35 && Math.abs(g(B.inc, e)) < 60) {
+    zy = 0; for (let k = 0; k < 20; k++) zy += (g(B.y, e - k) - g(B.inc, e - k) - g(B.y, s + k) + g(B.inc, s + k)) / 20 / 0.81;
+  }
+  const most = creepMost();
+  const learn = (key, seen, z) => {
+    seen.push(z); if (seen.length > 4) seen.shift();
+    const o = seen.slice().sort((p, q) => p - q), n = seen.length, was = n > 1 ? seen[n - 2] : NaN; let c = creep[key];
+    const less = v => v * c < 0 || Math.abs(v) < Math.abs(c) - 0.4;
+    if (n === 4 && o[3] - o[0] < 1.2) c += 0.6 * ((o[1] + o[2]) / 2 - c);                              // four seconds that agree
+    else if (Math.abs(c) > 0.4 && less(z) && less(was) && Math.abs(z - was) < 0.8) c += 0.6 * ((z + was) / 2 - c);      // twice it turned less than the slide alone would have: that was overrated
+    creep[key] = clamp(c, -most, most);
+  };
+  learn("x", creep.xs, mx); learn("y", creep.ys, zy);
+}
+
+function processFrame(d, a, flags, peak) {
+  const yaw = dot(d, S.U), pit = dot(d, S.L);
+  aimX -= yaw; aimY -= pit;                       // + right, + up, degrees
+  const i = ix(head);
+  B.x[i] = aimX; B.y[i] = aimY;
+  // aim speed over the last 0.2 s; hand tremor cancels out, real movement does not
+  spS = head - gapAt > 20 ? Math.hypot((aimX - g(B.x, head - 20)) / 0.2 - creep.x, (aimY - g(B.y, head - 20)) / 0.2 - creep.y) : 99;
+  B.sp[i] = spS;
+  // The chips read gravity a little off from 1 g (each has its own offset). Calibration measured by how much
+  // along "up", so take that out: without it cant and bow angle read up to 10% high or low.
+  const au = dot(a, S.U) - gOff, al = dot(a, S.L), af = dot(a, S.F);
+  B.cant[i] = Math.atan2(al, au) * R2D;           // + means top of bow leans right
+  B.inc[i] = Math.atan2(af, Math.hypot(au, al)) * R2D;  // + means aiming uphill
+  B.ax[i] = a[0]; B.ay[i] = a[1]; B.az[i] = a[2];
+  B.pk[i] = peak || Math.hypot(a[0], a[1], a[2]); B.fl[i] = flags;
+  devStill = !!(flags & 2); devDisagree = !!(flags & 8); rateCount++;
+  if (devStill) lastZeroIdx = head;
+  if ((flags & 16) || (!fwMarksZero && devStill && !prevStill)) { rezero(head); creepZeroed(); }
+  prevStill = devStill;
+  const heldFor = stillFrames;
+  stillFrames = spS < HOLD_THR ? stillFrames + 1 : 0;
+  if (spS > 5 && spS < 90) lastActiveAt = performance.now();        // the bow is being handled
+  // A jolt straight after a steady hold in the hand, too weak for the trigger: probably a shot that was missed.
+  // (A bow resting on a stand is steadier than any hand, and the sensor says so. Picking it up is not a shot.)
+  if (weakCand) {
+    weakCand.g = Math.max(weakCand.g, B.pk[i]);
+    if (head - weakCand.at >= 30) { const c = weakCand; weakCand = null; if (lastShotIdx < c.at - 5 && c.g < S.thr) weakJolt(c.g); }
+  } else if (!S.demo && cal.st === "idle" && !(flags & 1) && B.pk[i] >= weakFloor && B.pk[i] < S.thr && heldFor >= 80 && head - lastZeroIdx > 100 &&
+      head - lastShotIdx > 200 && head - gapAt > 300 && S.calibrated && Math.abs(g(B.cant, head - 5)) < 30 && Math.abs(g(B.inc, head - 5)) < 45)
+    weakCand = { at: head, g: B.pk[i] };
+  if ((flags & 1) && head - lastShotIdx > 100) { lastShotIdx = head; pending.push(head); shotFlashUntil = performance.now() + 1300; }
+  head++;
+  while (pending.length && head > pending[0] + 100) analyzeShot(pending.shift());
+  if (!S.demo && head % 100 === 0) creepStep();
+  trackTurn([0, 1, 2].map(k => d[k] + (creep.x * S.U[k] + creep.y * S.L[k]) * DT));
+  if (cal.st !== "idle") cal.feed(d, a);
+  lastFrameAt = performance.now();
+}
+
+// The sensor just changed its gyro zero. It does that after the bow has been still for 1.5 s, and whatever turn it
+// measured in that time was creep. The frames since the zero before this one were measured with the same creep,
+// so take it out of them too. Then a zero that lands in the middle of a hold leaves no kink in the aim trace.
+function rezero(kz) {
+  const k1 = kz - 150, first = Math.max(gapAt, kz - N + 2);
+  if (k1 < first) { lastZk = kz; return; }
+  const ex = (g(B.x, kz) - g(B.x, k1)) / 150, ey = (g(B.y, kz) - g(B.y, k1)) / 150;   // creep per frame
+  const from = Math.max(lastZk, first);
+  for (let k = from; k < kz; k++) { const i = ix(k); B.x[i] += ex * (kz - k); B.y[i] += ey * (kz - k); }
+  const ox = ex * (kz - from), oy = ey * (kz - from);        // older frames keep their shape and stay joined on
+  for (let k = first; k < from; k++) { const i = ix(k); B.x[i] += ox; B.y[i] += oy; }
+  lastZk = kz;
+}
+
+function weakJolt(peak) {
+  const to = Math.min(Math.max(2, Math.round(peak * 0.6 * 2) / 2), Math.max(2, S.thr - 0.5));
+  weak = { g: peak, to, at: performance.now() }; guideMode = null;
+  if (curTab !== "live") toast(`Was that a shot? It was not counted: the jolt was ${peak.toFixed(1)} g and the trigger is ${S.thr} g. Open Live to fix it.`, 7000);
+  if (S.sound && weakSaid < 3) { weakSaid++; voice.say("That was not counted as a shot. The jolt was under the trigger. Check the phone."); }
+}
+
+/* ---------- shot analysis ---------- */
+// The slide of the gyro's zero around this shot (deg/s), and where the hold on the target began. Starts from what creepStep()
+// knows. If that gives no proper hold, it looks at the shot itself: a second of one even movement right up to the
+// release, with a normal float on top, is the zero sliding. An archer on the target does not sweep across it that evenly.
+// Not believed when it is more than a zero can have moved since the sensor last set it.
+const speedAt = (k, sx, sy) => Math.hypot((g(B.x, k) - g(B.x, k - 20)) / 0.2 - sx, (g(B.y, k) - g(B.y, k - 20)) / 0.2 - sy);
+function slopeOf(arr, a, b) { const c = (a + b) / 2; let m = 0, q = 0, r = 0; for (let k = a; k <= b; k++) m += g(arr, k); m /= b - a + 1; for (let k = a; k <= b; k++) { q += (k - c) * (k - c); r += (k - c) * (g(arr, k) - m); } return r / q * 100; }
+const creepMost = () => 0.05 + 0.004 * creep.t;      // how far (deg/s) a zero can have moved since it was set: a quarter of a degree per second each minute
+function findHold(rel0, lim) {
+  const from = (sx, sy) => { let h = rel0; while (h > lim && speedAt(h - 1, sx, sy) < HOLD_THR) h--; return h; };
+  let sx = creep.x, sy = creep.y, hs = from(sx, sy);
+  if (rel0 - 100 > lim) {
+    let tx = g(B.x, rel0) - g(B.x, rel0 - 100), ty = g(B.y, rel0) - g(B.y, rel0 - 100), ht = from(tx, ty);
+    for (let k = 0; k < 4 && rel0 - ht >= 60; k++) { const a = Math.max(ht, rel0 - 200); tx = slopeOf(B.x, a, rel0); ty = slopeOf(B.y, a, rel0); ht = from(tx, ty); }
+    if (rel0 - ht >= (creep.t > 900 ? 60 : 100) && hs - ht > 40 && Math.hypot(tx, ty) < creepMost() * 1.3 + 0.3) { sx = tx; sy = ty; hs = ht; }
+  }
+  return { sx, sy, hs };
+}
+const SETTLE_THR = 12;          // deg/s; faster than this is drawing, slower is settling onto the target
+const BUMP_THR = 12;            // deg/s; a jolt while the bow was still moving this fast is a bump, not a shot
+function analyzeShot(s) {
+  if (head - s > N - 650) return;                 // too old, data overwritten
+  const lim = Math.max(s - 600, head - N + 25, gapAt + 21);
+  if (s - lim < 80) { toast("That shot came right after connecting, so it was not counted", 3500); return; }
+  const rel0 = s - 22, { sx, sy, hs } = findHold(rel0, lim), SP = k => speedAt(k, sx, sy);
+  let vmin = 1e9;
+  for (let k = s - 25; k <= s - 5; k++) vmin = Math.min(vmin, SP(k));
+  if (vmin > BUMP_THR) { toast("Bump ignored (the bow was moving)", 2500); return; }
+  // Walk back from just before the release: aim (slow), settle (medium), draw (moving).
+  // The last 0.2 s is the release. It is left out of the hold (rel0), so a flinch does not cut the hold short.
+  let st = hs;
+  while (st > lim && SP(st - 1) < SETTLE_THR) st--;
+  // The draw starts after the last 0.3 s of quiet before it. Fidgeting with the bow before the draw does not count.
+  let ds = st, quiet = 0;
+  for (let k = st - 1; k > lim && st - k <= 500; k--) {
+    if (SP(k) < SETTLE_THR) { if (++quiet >= 30) break; } else { quiet = 0; ds = k; }
+  }
+  const holdTime = (s - hs) * DT;
+  // Hold steadiness: the last 1.5 s of the hold, up to the start of the release.
+  let w1 = rel0, w0 = Math.max(hs, w1 - 150), shortHold = false;
+  if (w1 - w0 < 20) { w0 = w1 - 30; shortHold = true; }
+  const n = w1 - w0 + 1, kc = (w0 + w1) / 2;
+  let mx = 0, my = 0;
+  for (let k = w0; k <= w1; k++) { mx += g(B.x, k); my += g(B.y, k); }
+  mx /= n; my /= n;
+  // A gyro creeps: its zero shifts with temperature and with which way up the bow is. During a hold the pin
+  // stays on the target, so a steady slide across the window is taken as creep and removed, here and from the
+  // release, the follow through and the trace. It needs 0.8 s of hold to measure.
+  let bx = sx * DT, by = sy * DT;
+  if (n >= 80) {
+    let skk = 0, skx = 0, sky = 0;
+    for (let k = w0; k <= w1; k++) { const dk = k - kc; skk += dk * dk; skx += dk * (g(B.x, k) - mx); sky += dk * (g(B.y, k) - my); }
+    bx = skx / skk; by = sky / skk;
+    if (!S.demo) for (const [key, z] of [["x", bx * 100], ["y", by * 100]]) creep[key] = clamp(creep[key] + (n >= 120 ? 0.6 : 0.3) * (z - creep[key]), -creepMost(), creepMost());   // a hold on the target is the best look at the slide there is
+  }
+  const X = k => g(B.x, k) - bx * (k - kc), Y = k => g(B.y, k) - by * (k - kc);
+  let ss = 0;
+  for (let k = w0; k <= w1; k++) { const dx = X(k) - mx, dy = Y(k) - my; ss += dx * dx + dy * dy; }
+  const wobDeg = Math.sqrt(ss / n);
+  const avgXY = (k0, k1) => { let ax = 0, ay = 0; for (let k = k0; k <= k1; k++) { ax += X(k); ay += Y(k); } const m = k1 - k0 + 1; return [ax / m, ay / m]; };
+  const moved = e => { const a = avgXY(e - 20, e - 15), b = avgXY(e - 5, e - 2); return [b[0] - a[0], b[1] - a[1]]; };
+  const [rx, ry] = moved(s);                      // the last 0.2 s before the shot
+  // A floating pin moves in any 0.2 s. Measure how much it did during this hold, the same way, so the release
+  // number can show only what the release added on top of that.
+  let fl2 = 0, fln = 0;
+  if (n >= 45) for (let e = w0 + 20; e - 2 <= w1; e += 5) { const m = moved(e); fl2 += m[0] * m[0] + m[1] * m[1]; fln++; }
+  const relFloat = fln ? Math.sqrt(fl2 / fln) : 0;
+  let cant = 0, inc = 0;
+  for (let k = s - 32; k <= s - 5; k++) { cant += g(B.cant, k); inc += g(B.inc, k); }
+  cant /= 28; inc /= 28;
+  if (S.calibrated && !S.demo && (Math.abs(cant) > 40 || Math.abs(inc) > 70)) { toast("Bump ignored (the bow was not upright)", 2500); return; }
+  const fx = X(s + 75) - X(s + 25), fy = Y(s + 75) - Y(s + 25);
+  // aim trace from the start of the draw (up to 4.5 s), degrees relative to the hold center
+  const t0 = Math.max(ds, s - 450);
+  const trace = [];
+  for (let k = t0; k <= s - 1; k += 2) trace.push([+(X(k) - mx).toFixed(3), +(Y(k) - my).toFixed(3)]);
+  const ti = k => Math.max(0, Math.floor((k - t0) / 2));
+  // movement speed through the whole shot, for the timeline
+  const v0 = Math.max(ds - 50, lim), spd = [];
+  for (let k = v0; k <= s + 99; k += 2) spd.push(Math.round(Math.min(SP(k), 99) * 10) / 10);
+  const shot = makeShot({ holdTime, shortHold, wobDeg, rx, ry, relFloat, cant, inc, fx, fy, trace, drift: [bx * 100, by * 100],
+    iSet: ti(st), iAim: ti(hs), iRel: ti(s - 20), shotPt: [X(s - 2) - mx, Y(s - 2) - my],
+    ph: { draw: +((st - ds) * DT).toFixed(2), settle: +((hs - st) * DT).toFixed(2), aim: +(Math.max(0, s - 20 - hs) * DT).toFixed(2), cycle: +((s - ds) * DT).toFixed(2) },
+    tl: { v0: +((v0 - s) * DT).toFixed(2), d: +((ds - s) * DT).toFixed(2), st: +((st - s) * DT).toFixed(2), a: +((hs - s) * DT).toFixed(2) }, spd });
+  shots.push(shot); saveShots(); weak = null;
+  if (S.demo && demoShots.length > 200) demoShots.splice(0, demoShots.length - 200);
+  lastActiveAt = performance.now();
+  viewSess = null; shotView = shots.length - 1;
+  showLast(); renderShot(); renderSession();
+  announce(shot);
+  // The creep was taken out above. A lot of it means the sensor has not had a still moment to zero itself for a while.
+  if (!S.demo && Math.hypot(bx, by) * 100 > 1 && s - lastRestHint > 60000) {
+    lastRestHint = s;
+    setTimeout(() => toast("The sensor is creeping more than usual. Rest the bow on a stand or hook for 2 seconds so it can zero itself.", 7000), 4000);
+  }
+}
+
+function makeShot(m) {
+  const wm = m.wobDeg * D2R * 1000;               // milliradians
+  const raw = Math.hypot(m.rx, m.ry) * D2R * 1000;                 // all the movement in the last 0.2 s
+  const rm = Math.max(0, raw - (m.relFloat || 0) * D2R * 1000);     // what the release added to the normal float
+  const sHold = clamp(100 - (wm - 0.6) * 22);
+  const sRel = clamp(100 - (rm - 0.3) * 30);
+  const sCant = clamp(100 - Math.max(0, Math.abs(m.cant) - 0.5) * 20);
+  const sFol = clamp(100 - Math.max(0, Math.abs(m.fx) - 1) * 10);
+  let score = Math.round(0.4 * sHold + 0.3 * sRel + 0.15 * sCant + 0.15 * sFol);
+  if (m.shortHold) score = Math.max(0, score - 5);
+  const at = S.demo || !frameT ? Date.now() : Math.max(Math.round(frameT), shots.length ? shots[shots.length - 1].t + 1 : 0);
+  return { t: at, bow: S.activeBow, score, sHold: Math.round(sHold), sRel: Math.round(sRel), sCant: Math.round(sCant), sFol: Math.round(sFol),
+    holdTime: +m.holdTime.toFixed(2), shortHold: m.shortHold, wobMrad: +wm.toFixed(2), relMrad: +rm.toFixed(2), relRawMrad: +raw.toFixed(2),
+    relDx: +m.rx.toFixed(4), relDy: +m.ry.toFixed(4), cant: +m.cant.toFixed(2), inc: +m.inc.toFixed(1),
+    drift: m.drift ? [+m.drift[0].toFixed(3), +m.drift[1].toFixed(3)] : undefined,
+    folX: +m.fx.toFixed(2), folY: +m.fy.toFixed(2), trace: m.trace, iSet: m.iSet, iAim: m.iAim, iRel: m.iRel,
+    shotPt: [+m.shotPt[0].toFixed(4), +m.shotPt[1].toFixed(4)], ph: m.ph, tl: m.tl, spd: m.spd };
+}
+
+/* ---------- units, words, coaching ---------- */
+const inPerDeg = () => D2R * S.dist * 36;               // inches per degree at the target distance
+const mradToIn = mr => mr / 1000 * S.dist * 36;
+const fmtIn = v => v < 10 ? v.toFixed(1) + '"' : Math.round(v) + '"';
+function dirWords(dx, dy) {
+  const h = Math.abs(dx) > Math.abs(dy) * 0.4 ? (dx > 0 ? "right" : "left") : "";
+  const v = Math.abs(dy) > Math.abs(dx) * 0.4 ? (dy > 0 ? "up" : "down") : "";
+  return [v, h].filter(Boolean).join(" and ") || "none";
+}
+const relDir = sh => { const d = dirWords(sh.relDx, sh.relDy); return d === "none" ? "" : d; };
+const sideWord = v => v > 0 ? "right" : "left";
+const scoreColor = s => s >= 85 ? "var(--good)" : s >= 70 ? "var(--ok)" : s >= 50 ? "var(--accent)" : "var(--bad)";
+const scoreWord = s => s >= 90 ? "Excellent" : s >= 80 ? "Strong" : s >= 70 ? "Good" : s >= 55 ? "Fair" : "Needs work";
+const cssColor = v => v.startsWith("var") ? getComputedStyle(document.documentElement).getPropertyValue(v.slice(4, -1)).trim() : v;
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mean = a => a.reduce((p, q) => p + q, 0) / (a.length || 1);
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(v => (v - m) ** 2))); };
+
+// The one thing that cost this shot the most points, or null for a clean shot.
+function fixFirst(sh) {
+  if (sh.shortHold) return "rush";
+  if (sh.score >= 90) return null;
+  const loss = [["hold", 0.4 * (100 - sh.sHold)], ["rel", 0.3 * (100 - sh.sRel)], ["cant", 0.15 * (100 - sh.sCant)], ["fol", 0.15 * (100 - sh.sFol)]].sort((a, b) => b[1] - a[1]);
+  return loss[0][1] >= 3 ? loss[0][0] : null;
+}
+function fixText(sh, f) {
+  if (f === "rush") return `<b>Rushed.</b> Only ${sh.holdTime.toFixed(1)} s on target. Let the pin settle before you start the release.`;
+  if (f === "hold") return `<b>Work on the hold.</b> The pin floated &plusmn;${fmtIn(mradToIn(sh.wobMrad))} at ${S.dist} yd.`;
+  if (f === "rel") return `<b>Work on the release.</b> It moved the bow ${fmtIn(mradToIn(sh.relMrad))} ${relDir(sh)}`.trim() + ".";
+  if (f === "cant") return `<b>Check your level.</b> The bow leaned ${Math.abs(sh.cant).toFixed(1)}&deg; ${sideWord(sh.cant)}.`;
+  if (f === "fol") return `<b>Follow through.</b> The bow arm swung ${Math.abs(sh.folX).toFixed(1)}&deg; ${sideWord(sh.folX)} after the shot.`;
+  return "<b>Clean shot.</b> Steady hold, quiet release, bow level. Do it again.";
+}
+// Where a shot stands in its session: its number, the average before it, bests and streaks.
+function shotInfo(i) {
+  const sh = shots[i], r = rangeOf(i), before = shots.slice(r[0], i).map(s => s.score);
+  let pb = false;
+  if (i >= 9) { let mx = 0; for (let k = 0; k < i; k++) mx = Math.max(mx, shots[k].score); pb = sh.score > mx; }
+  let streak = 0;
+  for (let k = i; k >= r[0] && shots[k].score >= 80; k--) streak++;
+  return { n: i - r[0] + 1, of: r[1] - r[0], avg: before.length ? mean(before) : null,
+    bestToday: before.length >= 2 && sh.score > Math.max(...before), pb, streak, fix: fixFirst(sh) };
+}
+function spoken(sh, info) {      // what the phone says after a shot: short, the score first
+  const f = info.fix, d = relDir(sh);
+  let t = sh.score + ". ";
+  t += f === "rush" ? "Rushed." : f === "hold" ? "Hold floated." : f === "rel" ? "Release moved" + (d ? " " + d : "") + "." :
+    f === "cant" ? "Canted " + sideWord(sh.cant) + "." : f === "fol" ? "Bow arm swung " + sideWord(sh.folX) + "." : sh.score >= 90 ? "Excellent." : "Clean.";
+  if (info.pb) t += " New personal best."; else if (info.bestToday) t += " Best of the session.";
+  if ([3, 5, 10, 15, 20].includes(info.streak)) t += ` ${info.streak} in a row.`;
+  return t;
+}
+function tipsFor(sh) {           // the coach list: the thing to fix first, then anything else that was weak
+  const t = [], f = fixFirst(sh), weak = (name, score) => f === name || score < 75;
+  if (sh.shortHold) t.push(`The shot came after only ${sh.holdTime.toFixed(1)} s on target. Let the pin settle before you start the release.`);
+  const tip = {
+    hold: () => `The pin floated about &plusmn;${fmtIn(mradToIn(sh.wobMrad))} during the hold. Push the bow arm toward the target and pull through with your back.`,
+    rel: () => `The release moved the bow ${fmtIn(mradToIn(sh.relMrad))} ${relDir(sh)}`.trim() + `, on top of its normal float. Keep the bow hand relaxed and let the shot surprise you instead of punching the trigger.`,
+    cant: () => `The bow was canted ${Math.abs(sh.cant).toFixed(1)} degrees ${sideWord(sh.cant)}. Check the bubble before you settle.`,
+    fol: () => `The bow arm swung ${Math.abs(sh.folX).toFixed(1)} degrees ${sideWord(sh.folX)} after the shot. Keep aiming until the arrow hits.` };
+  const sc = { hold: sh.sHold, rel: sh.sRel, cant: sh.sCant, fol: sh.sFol };
+  [f, "hold", "rel", "cant", "fol"].filter((k, i, a) => tip[k] && a.indexOf(k) === i && weak(k, sc[k])).forEach(k => t.push(tip[k]()));
+  if (sh.ph && sh.ph.settle > 2.5) t.push(`Settling took ${sh.ph.settle.toFixed(1)} s. If the pin keeps hunting, check your anchor and let the bow arm come up onto the target in one smooth move.`);
+  if (!t.length) t.push("Clean shot. Steady hold, quiet release, bow level. Do it again.");
+  return t;
+}
+
+/* ---------- sensor battery ---------- */
+// What to show: a percent, charging, charged, or nothing. Firmware 1.8 sends the details every 3 seconds.
+// Older firmware only sends a percent with each frame.
+function batState() {
+  if (S.demo) return { kind: "pct", pct: 87, demo: true };
+  if (!connected) return { kind: "none", off: true };
+  const now = performance.now(), m = batMsg && now - batMsgAt < 10000 ? batMsg : null;
+  if (m) {
+    if (!m.ok) return { kind: "none", why: m.why || "?", d1: m.d1 };
+    if (m.chg === 2) return { kind: "full", v: m.v };
+    if (m.chg === 1) return { kind: "chg", v: m.v };
+    return { kind: "pct", pct: m.pct, v: m.v, cal: m.cal };
+  }
+  if (battery != null && battery <= 100 && now - lastFrameAt < 3000) return { kind: "pct", pct: battery };
+  return { kind: "none" };
+}
+const fmtV = v => typeof v === "number" ? ` (${v.toFixed(2)} V)` : "";
+function batText(b, long) {                 // long: for the Setup tab and the note that pops up when the icon is tapped
+  if (b.kind === "pct") return long ? `About ${b.pct}%${fmtV(b.v)}` : b.pct + "%";
+  if (b.kind === "chg") return long ? "Charging" + fmtV(b.v) : "Charging";
+  if (b.kind === "full") return long ? "Charged" + fmtV(b.v) : "Charged";
+  return long ? "No reading" : "--";
+}
+// Why there is no reading. The sensor reads its battery on pin D1, through R1 (from battery +) and R2 (to GND).
+// Firmware 1.9 works out which part is missing. Older firmware only says that there is no reading.
+function batWhy(b) {
+  const no = "The sensor can't see its battery. ";
+  switch (b.why) {
+    case "open": return no + "Nothing reaches pin D1. Fit the two battery resistors, R1 and R2. If they are in, check their joints and the D1 pin.";
+    case "gnd": return no + "Pin D1 is tied to GND. That is normal with the breadboard jumper. On the finished board, find what bridges D1 to GND.";
+    case "r1": return no + "Nothing comes through R1. Check both ends of R1.";
+    case "r2": return no + "Pin D1 gets too much voltage. R2 is not reaching GND, or it is not the same value as R1. Check both ends of R2.";
+    case "half": return no + `Pin D1 reads ${typeof b.d1 === "number" ? b.d1.toFixed(2) + " V" : "too low"} and should be about 2 V. R1 and R2 must be the same value.`;
+    case "hot": return "Unplug the battery. Pin D1 is touching battery + or 3V3. It must only get the battery through R1.";
+    case "jump": return "The battery reading jumps around. That is normal on USB with no battery. With a battery in, a plug or a joint is loose.";
+    case "wait": return "Checking the battery. It takes about 10 seconds.";
+  }
+  return no + "It reads it on pin D1 through two resistors, R1 and R2. Check that both are fitted and their joints are good.";
+}
+function batNote(b) {
+  if (b.demo) return "Demo battery. The sensor's own battery shows here once it is connected.";
+  if (b.off) return "Connect the sensor to see its battery.";
+  if (b.kind === "chg") return "The sensor is charging over USB. A full charge takes about 2 hours.";
+  if (b.kind === "full") return "The sensor is fully charged. Unplug it when you like.";
+  if (b.kind === "none") return batWhy(b);
+  if (b.pct <= 10) return `Sensor battery very low: about ${b.pct}%${fmtV(b.v)}. It turns itself off when it is empty. Charge it over USB.`;
+  if (b.pct <= 20) return `Sensor battery low: about ${b.pct}%${fmtV(b.v)}. Charge it after this session.`;
+  return `Sensor battery: about ${b.pct}%${fmtV(b.v)}.` + (b.cal === 0 ? " The first full charge makes this number more exact." : "");
+}
+function renderBattery() {
+  const b = batState(), el = $("bat");
+  const cls = b.kind === "chg" ? "chg" : b.kind === "full" ? "full" : b.kind === "none" ? "none" : b.pct <= 10 ? "low" : b.pct <= 20 ? "warn" : "ok";
+  if (el.className !== "bat " + cls) el.className = "bat " + cls;
+  const txt = batText(b, false);
+  if ($("batTxt").textContent !== txt) {
+    $("batTxt").textContent = txt;
+    el.setAttribute("aria-label", "Sensor battery: " + (b.kind === "pct" ? b.pct + " percent" : b.kind === "none" ? "no reading" : txt.toLowerCase()));
+  }
+  const w = b.kind === "pct" ? Math.max(2, 18 * b.pct / 100) : 18;          // the green bar inside the icon
+  if (+$("batFill").getAttribute("width") !== w) $("batFill").setAttribute("width", w);
+  if (curTab === "setup") {
+    $("batInfo").textContent = batText(b, true);
+    $("batHelp").textContent = b.kind !== "pct" || b.demo ? batNote(b) + (["open", "gnd", "r1", "r2", "half", "?"].includes(b.why) ? " Until then the sensor can't turn itself off when the battery is empty, so unplug it when you are done." : "")
+      : b.cal === 0 ? "This number is worked out from the battery's voltage. The first full charge makes it more exact." : "";
+  }
+  // A wiring fault that is never normal is shown once without a tap. (Nothing on D1, or D1 on GND, is normal on the breadboard.)
+  if (b.kind === "none" && ["r1", "r2", "half", "hot"].includes(b.why) && batFault !== b.why) { batFault = b.why; toast(batWhy(b), 8000); }
+  // Low battery: a note on the screen at 20% and again at 10%, and a few words after the next score.
+  // Never in the middle of a shot. Charging, or a reading back above 30%, makes it ready to warn again.
+  if (b.demo || b.kind === "chg" || b.kind === "full" || (b.kind === "pct" && b.pct >= 30)) { batWarned = 0; batSay = ""; }
+  else if (b.kind === "pct") {
+    const level = b.pct <= 10 ? 10 : b.pct <= 20 ? 20 : 0;
+    if (level && (!batWarned || level < batWarned)) {
+      batWarned = level;
+      toast(batNote(b), 7000);
+      batSay = level === 10 ? " Sensor battery very low." : " Sensor battery low.";
+    }
+  }
+}
+$("bat").onclick = () => { const b = batState(); toast(batNote(b), b.kind === "none" && !b.off ? 9000 : 4500); };
+
+/* ---------- connection ---------- */
+// The sensor sends 100 readings a second over Bluetooth, numbers them and keeps the last 20 seconds. After a break, or when a
+// packet got lost, this page asks for everything since the last number it has. The first time, the browser shows a list to pick the
+// sensor from. After that this page connects again by itself for as long as it is open, and where the browser allows it
+// (getDevices) also when it is opened again.
+const BT_ID = n => `a2c4000${n}-7b1e-4c6f-9a5d-616e63686f72`;                 // 1 the service, 2 from the sensor, 3 to the sensor. The long form, because Bluefy does not take the short one
+const bt = { dev: null, inn: null, out: null, up: false, spoke: false, busy: false, gen: 0, tries: 0, nextAt: 0, text: "", queue: [], writing: false, step: "", err: "", errs: [], hooked: null, asked: false };
+let demoTimer = null, connected = false, everConnected = false, connAt = 0;
+let heardAt = -1e9;                       // last time the sensor said anything at all
+const link = { boot: null, fw: 3, since: 0, downAt: 0, restarted: false, hereAt: 0, base: null, hidden: 0, wokeAt: -1e9, said: false, short: [], locks: [], askedFor: null, askedAt: 0, passed: 0 };
+let runsMsg = null, lastLog = null;       // the sensor's record of its last runs, and of what happened lately
+let boards = null, boardsAt = -1e9;       // the sensor's word that its motion boards stopped answering, and which wire looks wrong
+const boardsDown = () => !!boards && performance.now() - boardsAt < 4000;
+const noChip = () => connected && ((!!devInfo && devInfo.imu === "none") || boardsDown());   // the phone reaches the sensor, the sensor can't reach its boards
+function phase() {                        // demo, on, back (lost a moment ago), try (looking for it), off
+  if (S.demo) return "demo";
+  if (PREVIEW) return "off";
+  if (connected) return "on";
+  const now = performance.now();
+  if (everConnected && now - link.downAt < 8000) return "back";
+  return bt.dev && (bt.step && bt.step !== "find" || now - link.since < 4000) ? "try" : "off";
+}
+function setConn(state) {
+  const el = $("conn"), t = { on: "Connected", demo: "Demo", back: "Reconnecting", try: "Connecting" }[state] || (bt.dev ? "Looking for it" : PREVIEW ? "Offline" : "Tap to connect");
+  if (el.textContent !== t) { el.textContent = t; el.className = "pill" + (["on", "demo", "back"].includes(state) ? " " + state : ""); }
+}
+function quietLimit() { return devInfo && devInfo.imu === "none" || boardsDown() ? 4500 : 2000; }      // how long the sensor may say nothing before that means trouble
+const within = (p, ms, what) => new Promise((ok, no) => { const t = setTimeout(() => no(new Error(what + " took too long")), ms); Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
+const btWords = e => e === undefined || e === null ? "no reason given" : typeof e === "object" ? ((e.name && e.name !== "Error" ? e.name + ": " : "") + (e.message || e.code || String(e))) : "code " + e;      // Bluefy sometimes gives just a number
+function btErr(e) { bt.err = (bt.step ? { find: "finding it", open: "opening it", ears: "listening", mouth: "talking" }[bt.step] + ": " : "") + btWords(e); bt.errs.unshift(new Date().toString().slice(4, 24) + "  " + bt.err); bt.errs = bt.errs.slice(0, 12); }
+function btUse(dev) {                     // this is the one from now on
+  bt.dev = dev; bt.tries = 0; bt.nextAt = 0; link.since = performance.now();
+  if (bt.hooked !== dev) { bt.hooked = dev; try { dev.addEventListener("gattserverdisconnected", () => { if (bt.dev === dev && (bt.up || bt.busy)) btDown("gone"); }); } catch (e) {} }
+  if (dev.name && (!S.sensor || S.sensor.name !== dev.name || S.sensor.id !== dev.id)) { S.sensor = { id: dev.id, name: dev.name }; saveSettings(); }
+}
+async function btPick() {                 // has to be called from a tap: only then does a browser show its list
+  if (PREVIEW) { toast("This browser has no Bluetooth. Open this page in the Bluefy app.", 5000); return; }
+  if (S.demo) { S.demo = false; applyMode(); }
+  if (bt.asked) return;
+  bt.asked = true; bt.err = "";
+  const ask = f => BT().requestDevice(f); let dev = null;
+  try {
+    try { dev = await ask({ filters: [{ services: [BT_ID(1)] }, { namePrefix: "Anchor" }], optionalServices: [BT_ID(1)] }); }
+    catch (e) { if (!e || e.name !== "TypeError") throw e; dev = await ask({ filters: [{ namePrefix: "Anchor" }], optionalServices: [BT_ID(1)] }); }      // a browser that does not know one of the two ways to ask
+  } catch (e) {
+    const w = btWords(e); if (!/cancel|NotFoundError|code 2$/i.test(w)) { bt.step = ""; btErr(e); toast("Bluetooth said no: " + w + ". Is Bluetooth on, and allowed for this app?", 7000); }
+  }
+  bt.asked = false; guideMode = null;
+  if (dev) { btClose(); btUse(dev); btOpen(); }
+}
+async function btKnown() {                // opened again: take the sensor from last time without asking, where the browser can do that
+  const b = BT(); if (!b || !b.getDevices || bt.dev) return;
+  try {
+    const all = Array.from(await within(b.getDevices(), 4000, "The list")), mine = all.find(d => S.sensor && d.id === S.sensor.id) || all.find(d => S.sensor && d.name === S.sensor.name) || (all.length === 1 && /^Anchor/.test(all[0].name || "") ? all[0] : null);
+    if (mine && !bt.dev && !bt.asked) { btUse(mine); guideMode = null; linkStep(); }
+  } catch (e) {}
+}
+function btClose() {                      // let go of what is there, whatever state it is in
+  bt.gen++; bt.up = bt.busy = bt.spoke = bt.writing = false; bt.queue = []; bt.text = ""; bt.step = "";
+  const o = bt.out; bt.out = bt.inn = null;
+  try { if (o) o.removeEventListener("characteristicvaluechanged", btNote); } catch (e) {}
+  try { if (bt.dev && bt.dev.gatt) bt.dev.gatt.disconnect(); } catch (e) {}
+}
+function btDown(why) {                    // the connection is gone
+  const was = bt.up; btClose();
+  bt.nextAt = performance.now() + (was ? 150 : Math.min(400 * 1.6 ** bt.tries++, 3000));
+  linkStep();
+}
+async function btOpen() {
+  const dev = bt.dev; if (!dev || bt.busy) return;
+  const g = ++bt.gen; bt.busy = true; bt.up = bt.spoke = false; bt.text = ""; bt.queue = []; bt.writing = false; bt.step = "find";
+  const go = async (p, ms, what) => { const v = await within(p, ms, what); if (g !== bt.gen) throw null; return v; };
+  try {
+    const srv = await go(dev.gatt.connect(), 15000, "Finding it"); bt.step = "open";
+    const svc = await go(srv.getPrimaryService(BT_ID(1)), 8000, "Opening it");
+    const out = await go(svc.getCharacteristic(BT_ID(2)), 8000, "Opening it"), inn = await go(svc.getCharacteristic(BT_ID(3)), 8000, "Opening it");
+    bt.out = out; bt.inn = inn; bt.step = "ears"; heardAt = connAt = link.hereAt = performance.now();
+    out.addEventListener("characteristicvaluechanged", btNote);
+    await go(out.startNotifications(), 8000, "Listening"); bt.step = "mouth";
+    bt.up = true; bt.busy = false; batFault = ""; diagMsg = null; link.askedFor = null; heardAt = Math.max(heardAt, performance.now() - 500);
+    // Which start of the sensor this page knows, and the next reading it is waiting for.
+    sendCmd(`from:${link.boot && lastSeq !== null ? link.boot : 0}:${link.boot && lastSeq !== null ? lastSeq : 0}`);
+    sendCmd("thr:" + S.thr);
+    linkStep();
+  } catch (e) {
+    if (e === null || g !== bt.gen) return;                                  // something newer has taken over
+    btErr(e); btDown("failed");
+  }
+}
+function btNote(ev) {                     // one packet from the sensor
+  const v = ev && ev.target && ev.target.value; if (!v || !bt.out || (ev.target !== bt.out && ev.target.uuid && ev.target.uuid.toLowerCase() !== BT_ID(2))) return;
+  const b = new Uint8Array(v.buffer ? v.buffer.slice(v.byteOffset, v.byteOffset + v.byteLength) : v); if (!b.length) return;
+  heardAt = performance.now(); if (!bt.spoke) { bt.spoke = true; bt.tries = 0; bt.step = ""; bt.err = ""; if (bt.up) linkStep(); }
+  if (b[0] === 0xA5) onPacket(b.buffer);
+  else if (b[0] === 1 || b[0] === 2) {    // text, 2: there is more to come
+    bt.text += new TextDecoder().decode(b.subarray(1));
+    if (b[0] === 1) { const t = bt.text; bt.text = ""; onText(t); } else if (bt.text.length > 4000) bt.text = "";
+  }
+}
+function sendCmd(c) { if (!bt.inn || !(bt.up || bt.step === "mouth")) return false; if (bt.queue.length < 12) bt.queue.push(c); btWrite(); return true; }
+async function btWrite() {                // one at a time: a second one before the first is through is refused
+  if (bt.writing) return; bt.writing = true; const g = bt.gen;
+  while (bt.queue.length && g === bt.gen && bt.inn) {
+    const c = bt.inn, d = new TextEncoder().encode(bt.queue.shift());
+    try { await within(c.writeValueWithoutResponse ? c.writeValueWithoutResponse(d) : c.writeValue ? c.writeValue(d) : c.writeValueWithResponse(d), 5000, "Talking"); }      // Bluefy has only the plain one
+    catch (e) { if (g === bt.gen) { bt.step = "mouth"; btErr(e); } }
+  }
+  if (g === bt.gen) bt.writing = false;
+}
+function connect() {                      // start trying, from scratch
+  connected = false; battery = null; batMsg = null; link.since = performance.now(); btClose(); bt.tries = 0; bt.nextAt = 0;
+  if (!bt.dev) btKnown();
+  linkStep(); renderBattery();
+}
+function linkStep() {                     // four times a second, and whenever something happens
+  if (PREVIEW && BT()) { PREVIEW = false; S.demo = false; applyMode(); return; }      // some browsers add Bluetooth a moment after the page has opened
+  if (S.demo || PREVIEW) { setConn(phase()); return; }
+  const now = performance.now(), quiet = now - heardAt, woke = link.wokeAt > heardAt && now - link.wokeAt > 1500;       // back on the screen and not a word
+  const ok = bt.up && bt.spoke && quiet < quietLimit() && !woke;
+  if (connected && !ok) { connected = false; link.downAt = heardAt; link.said = false; renderBattery(); }
+  if (ok) {
+    connected = everConnected = true;
+    if (!document.hidden && now - link.hereAt > 2000) { link.hereAt = now; sendCmd("here"); }
+  } else {
+    if (bt.up && (woke || quiet > 5000)) { bt.step = "ears"; btErr(new Error(`silent for ${(quiet / 1000).toFixed(1)} s`)); btDown("quiet"); return; }
+    if (!bt.up && !bt.busy && bt.dev && !document.hidden && now >= bt.nextAt) btOpen();
+    // Say it once when it stays away while shooting: arrows shot now are not recorded.
+    if (!link.said && everConnected && !document.hidden && now - link.downAt > 8000 && now - lastActiveAt < 180000 && S.sound && voice.spoke && cal.st === "idle") { link.said = true; voice.say("Lost the sensor. Check the phone."); }
+  }
+  setConn(phase());
+}
+// A packet that is ahead means that one got lost. Ask again from there, and pass over what was already on its way. The answer
+// is the first packet that jumps back. If that one still starts later, the sensor no longer has the rest.
+function passOver(seq, n) {
+  const now = performance.now();
+  if (link.askedFor !== lastSeq) { link.askedFor = lastSeq; link.askedAt = now; link.passed = seq + n; sendCmd(`from:${link.boot}:${lastSeq}`); return true; }
+  if (seq >= link.passed && now - link.askedAt < 3000) { link.passed = seq + n; return true; }
+  return false;
+}
+// A page that is loaded again goes on where it was, so the readings in between are not lost.
+window.addEventListener("pagehide", () => { try { sessionStorage.setItem("anchor.at", JSON.stringify([link.boot, lastSeq, Date.now()])); } catch (e) {} });
+try { const at = JSON.parse(sessionStorage.getItem("anchor.at")); if (at && at[0] && at[1] !== null && Date.now() - at[2] < 20000) { link.boot = at[0]; lastSeq = at[1]; } } catch (e) {}
+function freshStream() {                  // the readings from here on do not follow on from the ones before
+  gapAt = head; lastZk = head; pending = []; weakCand = null; stillFrames = 0;
+}
+let frameT = 0;                           // the clock time of the reading being worked on. After a break they come in late, all at once
+function onPacket(buf) {                  // a packet of readings
+  const dv = new DataView(buf);
+  if (dv.byteLength < 6 || dv.getUint8(0) !== 0xA5) return;
+  const n = dv.getUint8(1), seq = dv.getUint32(2, true); let o = 6, k = 0;
+  if (lastSeq !== null && seq !== lastSeq) {
+    const ahead = (seq - lastSeq) | 0;
+    if (ahead < 0 && ahead >= -2048) { k = Math.min(n, -ahead); o += 16 * k; }      // readings it already has
+    else if (ahead > 0 && ahead < 1e6 && link.boot && passOver(seq, n)) return;
+    else { if (ahead > 0 && ahead < 1e6) dropped += ahead; freshStream(); }
+  }
+  if (devInfo && devInfo.imu === "none") { devInfo = null; guideMode = null; updateSetupText(); }   // frames are coming, so it found its boards after all
+  if (k < n) { lastSeq = (seq + n) >>> 0; if (boards) { boards = null; guideMode = null; } }
+  const wall = Date.now(), lag = wall - (seq + n) * 10;
+  link.base = link.base === null ? lag : Math.min(link.base + n * 0.1, lag);          // the shortest way a reading took, so late ones can be told their true time
+  for (; k < n && o + 16 <= dv.byteLength; k++, o += 16) {
+    const d = [dv.getInt16(o, true) / 1000, dv.getInt16(o + 2, true) / 1000, dv.getInt16(o + 4, true) / 1000];
+    const a = [dv.getInt16(o + 6, true) / 1000, dv.getInt16(o + 8, true) / 1000, dv.getInt16(o + 10, true) / 1000];
+    const flags = dv.getUint8(o + 14); battery = dv.getUint8(o + 15);
+    frameT = Math.min(wall, link.base + (seq + k) * 10);
+    if (flags & 32) freshStream();        // the sensor itself missed readings just before this one
+    processFrame(d, a, flags, dv.getUint16(o + 12, true) / 1000);
+    deviceZeroing = !!(flags & 4);
+  }
+}
+let deviceZeroing = false;
+function onText(txt) {
+  let m; try { m = JSON.parse(txt); } catch (e) { return; }
+  if (m.t === "zeroed") { gapAt = head; lastZk = head; toast("Gyro zeroed"); }
+  if (m.t === "zero_failed") toast("The bow moved. Set it down and try again", 3000);
+  if (m.t === "lowbat") { toast("Battery empty. The sensor is turning off. Charge it over USB.", 8000); logLink("The sensor turned off: battery empty."); }
+  if (m.t === "bat") { batMsg = m; batMsgAt = performance.now(); renderBattery(); }
+  if (m.t === "diag") { diagMsg = m; diagAt = performance.now(); if (m.z !== undefined) { if (m.z < creep.t - 5) creepZeroed(m.z); creep.t = m.z; } }      // set again while this page was not looking
+  if (m.t === "imu") onBoards(m);
+  if (m.t === "runs" && Array.isArray(m.r)) { runsMsg = m; if (curTab === "setup") renderRuns(); }
+  if (m.t === "log") { lastLog = m; explain(m); }
+  if (m.t === "hi") {
+    const boot = m.boot || null, same = !!boot && boot === link.boot;
+    link.restarted = !!boot && !!link.boot && !same;
+    if (!same) { lastSeq = null; link.base = null; freshStream(); creepZeroed(1e4); if (!link.boot) dropped = 0; }
+    link.boot = boot; link.fw = parseFloat(m.fw) || 1;
+    if (m.name && (!S.sensor || S.sensor.name !== m.name)) { S.sensor = { id: bt.dev ? bt.dev.id : "", name: m.name }; saveSettings(); }
+    devInfo = m; fwMarksZero = link.fw >= 1.7; guideMode = null; updateSetupText();
+    if (m.imu === "none") toast("No readings from the motion boards yet. The Live tab says why.", 5000);
+  }
+}
+function onBoards(m) {
+  const was = !!boards;
+  if (m.ok) { boards = null; if (was) { guideMode = null; toast("The motion boards are back.", 2500); logLink("The motion boards are back."); } return; }
+  if (was && (boards.sda !== m.sda || boards.scl !== m.scl || boards.scan !== m.scan)) guideMode = null;      // the card says what the last look found
+  boards = m; boardsAt = performance.now();
+  if (!was) { guideMode = null; if (devInfo && devInfo.imu !== "none") { toast("The motion boards stopped answering. " + boardsWhy(m), 8000); logLink("The motion boards stopped answering. " + boardsWhy(m)); } }
+}
+// SDA, SCL, 3V and GND run to all three boards. A powered board holds SDA and SCL up, so the wires alone tell which joint to look at.
+function boardsWhy(m) {
+  if (!m.sda && !m.scl && !m.gnd) return "None of them has power. Check the 3V and GND joints.";
+  if (m.gnd) return `${m.gnd & 1 ? m.gnd & 2 ? "SDA and SCL are" : "SDA is" : "SCL is"} held down. It touches ground somewhere, or a board is stuck. Unplug the USB and the battery for 10 seconds. If it comes back, look for a wire or a bit of solder that touches ground.`;
+  if (!m.sda) return "The SDA wire is open. Check its joints, starting at pin D4.";
+  if (!m.scl) return "The SCL wire is open. Check its joints, starting at pin D5.";
+  if (m.scan && /nothing/.test(m.scan)) return "They have power, but none of them answers.";
+  if (m.scan && !/yes/.test(m.scan)) return "One answers, but not when S1, S2 or S3 picks it. Check the AD0 joints.";
+  return "Check the joints on the sensor boards.";
+}
+const boardsHeard = m => !!(m && m.sda && m.scl && /yes/.test(m.scan || ""));      // they answer when asked who is there, and still no readings: not a joint
+function boardsText(m) {
+  const tail = m && m.scan ? ` (For Claude: ${devInfo && devInfo.fw ? "version " + devInfo.fw + ", " : ""}SDA ${m.sda ? "up" : "down"}, SCL ${m.scl ? "up" : "down"}${m.gnd ? ", held " + m.gnd : ""}, ${m.scan})` : "";
+  if (boardsHeard(m)) { const n = (m.scan.match(/yes/g) || []).length; return `The phone is connected and ${n === 1 ? "1 motion board answers" : n + " motion boards answer"}, but the sensor can't read ${n === 1 ? "it" : "them"}. The wiring looks good, so don't solder anything. This is most likely a fault in the sensor's firmware: send this screen to Claude.` + tail; }
+  return "The phone is connected, but the sensor's motion boards do not answer. " + (m ? boardsWhy(m) + " " : "") + "Their wires go to the carrier board: VCC to 3V, GND to G, SCL to SCL, SDA to SDA, and each board's AD0 to S1, S2 or S3. It keeps looking and starts by itself as soon as a board answers." + tail;
+}
+
+// What happened to the connection, in plain words, newest first. Shown in Setup, so a screenshot tells the whole story.
+let linkLog = load("links", []); if (!Array.isArray(linkLog)) linkLog = [];
+function logLink(text) { linkLog.unshift({ t: Date.now(), s: text }); linkLog = linkLog.slice(0, 12); save("links", linkLog); if (curTab === "setup") renderLink(); }
+const secs = s => s < 9.95 ? s.toFixed(1) + " s" : s < 90 ? Math.round(s) + " seconds" : Math.round(s / 60) + " minutes";
+// After a break the sensor says when and why it last started, and why the last connection ended. That tells what the break was.
+function explain(log) {
+  const m = devInfo || {}, now = performance.now(), odd = { brown: 1, crash: 1, wdt: 1, hang: 1, stuck: 1, mem: 1, radio: 1 }[m.why];
+  const was = runsMsg && runsMsg.r[1] || null, bug = " Open Setup, tap Make a report for Claude and send it.";
+  const why = { power: was && was[0] === "k" ? "The sensor's power was gone for a blink. The battery plug or a joint is loose." : "The sensor lost its power for a moment. Check the battery plug, the battery's joints and the charge.",
+    brown: "The battery could not keep up, so the sensor restarted. Charge it for 2 hours.", empty: "The sensor was off because its battery was empty.",
+    nap: "The sensor woke up from its nap.", crash: "The sensor's program crashed and started over." + bug, wdt: "The sensor's program hung and started over." + bug, hang: "The sensor's program hung and started over." + bug,
+    stuck: "The sensor's boards hung and it started over." + bug, mem: "The sensor ran out of memory and started over." + bug, radio: "The sensor's Bluetooth did not start at first. It tried again." }[m.why] || "The sensor restarted.";
+  const down = link.downAt; link.downAt = 0;
+  if (!down) { if (odd && m.up < 120) logLink(why); return; }                     // this page has just opened
+  const hid = link.hidden, gone = Math.max((now - down) / 1000, hid); link.hidden = 0;      // some phones stop that clock while they are locked
+  const back = link.said; if (back && S.sound) voice.say("The sensor is back.");
+  if (link.restarted && m.why === "fresh") {              // it clears itself up when no phone is around. Nothing is wrong
+    logLink(`This phone was away from the sensor for ${secs(gone)}.`); toast(`Back after ${secs(gone)}. Shots in that time were not recorded.`, 5000); return;
+  }
+  if (link.restarted) { logLink(why + ` Gone for ${secs(gone)}.`); toast(why, m.why === "nap" ? 2500 : 9000); return; }
+  const left = (log.e || []).filter(e => e[0] === "L" && e[1] >= log.up - gone - 8).pop();
+  const kept = gone < 19, rest = kept ? " No readings were lost." : " Shots in that time may be missing.";
+  if (hid > 5) {                          // the page was off the screen (locked, or another app)
+    logLink(`This page was off the screen for ${secs(hid)}.` + rest);
+    link.locks = link.locks.filter(t => now - t < 1200000); link.locks.push(now);
+    if (link.locks.length >= 3) toast("The screen keeps locking, and every time the sensor has to wait. In Settings, Display & Brightness, set Auto-Lock to Never while you shoot.", 9000);
+    else if (!kept) toast(`This page was off the screen for ${secs(hid)}. Shots in that time may be missing.`, 7000);
+  } else {
+    const dbm = link.rssi, weakSig = dbm && dbm < -85;
+    logLink(`The connection dropped out for ${secs(gone)}.` + rest + (weakSig ? ` Weak signal (${dbm} dBm).` : "") + (left ? ` (reason ${left[2]})` : ""));
+    link.short = link.short.filter(t => now - t < 180000); link.short.push(now); const often = link.short.length >= 3;
+    if (gone > 4 || back || often) toast(`Back after ${secs(gone)}.` + rest + (weakSig ? " The signal is weak: is the antenna snapped onto the sensor?" : often ? ` That was break ${link.short.length} in 3 minutes. See Connection in Setup.` : ""), 6000);
+  }
+}
+function renderLink() {                   // the Connection card in Setup
+  const now = performance.now(), d = diagMsg && now - diagAt < 8000 ? diagMsg : null;
+  $("linkCard").style.display = PREVIEW || S.demo ? "none" : "";
+  const r = d && d.rssi; if (r) link.rssi = r;
+  $("sigTxt").textContent = !connected || !d || d.rssi === undefined ? "--" : !r ? "--" : (r > -68 ? "Strong" : r > -80 ? "Good" : r > -88 ? "Weak" : "Very weak") + ` (${r} dBm)`;
+  $("sigHelp").textContent = r && r <= -80 && connected ? "Snap the antenna onto the small round connector on the sensor, or keep the phone closer." : "";
+  $("upTxt").textContent = connected && d && d.up !== undefined ? (d.up < 90 ? d.up + " s" : d.up < 5400 ? Math.round(d.up / 60) + " min" : (d.up / 3600).toFixed(1) + " h") : "--";
+  $("linkList").innerHTML = "";
+  for (const e of linkLog.slice(0, 8)) { const p = document.createElement("div"); p.textContent = `${sameDay(e.t, Date.now()) ? "" : dayWord(e.t) + " "}${timeWord(e.t)}  ${e.s}`; $("linkList").appendChild(p); }
+  if (bt.err && !connected) { const p = document.createElement("div"); p.textContent = "Last try, " + bt.err; $("linkList").prepend(p); }
+  if (devInfo && devInfo.crash) { const p = document.createElement("div"); p.textContent = "Crash: " + devInfo.crash; $("linkList").appendChild(p); }
+  if (!$("linkList").children.length) $("linkList").textContent = "Nothing has gone wrong yet.";
+  renderRuns();
+}
+
+/* ---------- why did it stop? ---------- */
+// The sensor writes down how long each run was, how it ended and what the battery was at, in memory that keeps it without
+// power. A run goes from switching on to switching off. From that this tells the battery, a loose joint and the program apart.
+// One run: [how it ended, how long in 10 s, volts at the start, the last and the lowest as (volts - 2.5) x 100, phones that dropped off, percent of the time the app was open, plus 128 on a charger]
+const RUN_CURVE = [[4.15, 100], [4.03, 90], [3.95, 80], [3.89, 70], [3.84, 60], [3.79, 50], [3.76, 40], [3.74, 30], [3.71, 20], [3.65, 10], [3.42, 5], [3.35, 0]];      // the same as in the sensor
+const runV = c => c ? c / 100 + 2.5 : null, runLen = t => t < 6 ? t * 10 + " s" : t < 540 ? Math.round(t / 6) + " min" : (t / 360).toFixed(1) + " h", times = n => n === 1 ? "once" : n === 2 ? "twice" : n + " times";
+function runPct(c) {
+  const v = runV(c); if (v >= RUN_CURVE[0][0]) return 100;
+  for (let i = 1; i < RUN_CURVE.length; i++) { const [v1, p1] = RUN_CURVE[i], [v0, p0] = RUN_CURVE[i - 1]; if (v >= v1) return p1 + (v - v1) / (v0 - v1) * (p0 - p1); }
+  return 0;
+}
+function runHours(r) {                    // how long a full battery would last at the pace of this run. null: can't tell
+  if (r[6] >= 128 || !r[2] || !r[3]) return null;
+  const used = runPct(r[2]) - runPct(r[3]);
+  return used >= 12 && r[1] >= 60 ? { h: r[1] / 360 / (used / 100), used } : null;
+}
+function runVerdict(R, brown) {           // what stands out, the most important first
+  const old = R.slice(1), n = c => old.filter(r => c.includes(r[0])).length, out = [];
+  const bug = n("cw"), dip = Math.max(n("b"), brown || 0), blink = n("k"), empty = n("e");
+  if (bug) out.push(`The program stopped by itself ${times(bug)}. That is a mistake in the program, not in what you built. Send Claude the report below.`);
+  if (dip) out.push(`The battery could not keep up ${times(dip)}. Charge it for 2 hours over USB with the battery plugged in. If it happens again after that, the battery is worn or one of its joints is bad.`);
+  if (blink) out.push(`The power was gone for a blink ${times(blink)}. The battery plug or one of its joints lets go for a moment. (Pressing R on the chip looks the same.)`);
+  const best = R.map(runHours).filter(Boolean).sort((a, b) => b.used - a.used)[0];
+  if (best && best.h < 5) out.push(`At this pace a full battery lasts about ${best.h < 1.5 ? Math.round(best.h * 60) + " minutes" : best.h.toFixed(1) + " hours"}. A good one of 700 mAh should last 8 hours or more, so this one is worn or never gets full.`);
+  else if (empty) out.push(`The battery ran empty ${times(empty)}. Charge it for 2 hours over USB with the battery plugged in.`);
+  const last = old[0];
+  if (!out.length && last && last[0] === "p" && last[3]) out.push(`The last run ended because the power went away, with the battery at ${Math.round(runPct(last[3]))}%. That is normal when you unplug it. If you did not, the plug is loose or the battery switched itself off.`);
+  if (!out.length) out.push(old.length ? `No crash and no trouble with the power in the last ${old.length === 1 ? "run" : old.length + " runs"}.` : "This is the first run it has written down. Nothing has gone wrong so far.");
+  if (best && best.h >= 5 && best.h <= 60) out.push(`A full battery lasts about ${Math.round(best.h)} hours at this pace.`);
+  return out;
+}
+const RUN_END = { p: "the power went away", k: "the power was gone for a blink", b: "the battery could not keep up", c: "the program crashed", w: "the program got stuck", e: "the battery was empty", r: "a computer restarted it" };
+function runText(r, i) {
+  const v = r[2] && r[3] ? `${runV(r[2]).toFixed(2)} to ${runV(r[3]).toFixed(2)} V` + (r[4] && r[4] < r[3] - 10 ? ` (lowest ${runV(r[4]).toFixed(2)})` : "") : "not measured yet";
+  return (i ? `Ran ${runLen(r[1])}, then ${RUN_END[r[0]] || "it stopped"}.` : `Now running for ${runLen(r[1])}.`) + ` Battery ${v}${r[6] >= 128 ? ", on USB" : ""}.` + (r[5] ? ` A phone dropped off ${times(r[5])}.` : "");
+}
+function renderRuns() {
+  const on = !!runsMsg && !PREVIEW && !S.demo; $("runCard").style.display = on ? "" : "none"; if (!on) return;
+  const R = runsMsg.r.map(r => r.slice());
+  if (connected && diagMsg && devInfo && diagMsg.up !== undefined) R[0][1] = Math.max(R[0][1], Math.floor(((devInfo.why === "nap" || devInfo.why === "fresh" ? devInfo.ran : 0) + diagMsg.up) / 10));      // what it said when this page connected is old by now
+  $("runWhy").textContent = runVerdict(R, runsMsg.brown).join(" ");
+  $("runList").innerHTML = ""; R.forEach((r, i) => { const p = document.createElement("div"); p.textContent = runText(r, i); $("runList").appendChild(p); });
+}
+$("reportBtn").onclick = () => {          // everything the sensor and this page know, as text to paste into a chat
+  const make = lines => exportText("Report for Claude", "anchor_report.txt", ["Anchor report " + new Date().toString().slice(0, 21), runsMsg ? runVerdict(runsMsg.r, runsMsg.brown).join(" ") : "", ...lines, `Now: ${phase()}, sensor ${S.sensor ? S.sensor.name : "not picked yet"}, readings lost ${dropped}`, "Bluetooth trouble:", ...(bt.errs.length ? bt.errs : ["none"]), "What this phone saw:",
+    ...linkLog.map(e => new Date(e.t).toString().slice(4, 21) + "  " + e.s), navigator.userAgent].join("\n"), "text/plain");
+  const known = () => [devInfo, batMsg, diagMsg, runsMsg, lastLog].filter(Boolean).map(m => JSON.stringify(m));
+  make(known());
+};
+
+// A phone that locks its screen stops this page. The sensor keeps 20 seconds, so a short look at another app costs nothing.
+let hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  const gone = hiddenAt ? (Date.now() - hiddenAt) / 1000 : 0; hiddenAt = 0;
+  if (!S.demo && !PREVIEW && everConnected) {
+    link.hidden = gone;
+    if (gone > 5) {
+      tapped = false; voice.spoke = false; guideMode = null;      // sound and screen-on may need a new tap after that
+    }
+    setTimeout(() => { link.hidden = 0; }, 15000);
+    link.wokeAt = performance.now(); bt.nextAt = 0;               // the old connection is often dead by now: don't wait long to find out
+    linkStep();
+  }
+  awake.update();
+});
+
+/* ---------- keeping the screen on ---------- */
+// A browser can be asked to keep the screen awake, and Bluefy has a call of its own for it (false: don't dim). Where there is neither,
+// this plays a tiny silent video in a loop instead. A phone does not
+// lock while a video plays. (The idea and the two video clips are from NoSleep.js by Rich Tibbett, MIT license.)
+const NS_WEBM = "data:video/webm;base64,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";
+const NS_MP4 = "data:video/mp4;base64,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";
+const dimmer = on => { const b = navigator.bluetooth; if (!b || !b.setScreenDimEnabled) return false; try { const p = b.setScreenDimEnabled(on); if (p && p.catch) p.catch(() => {}); return true; } catch (e) { return false; } };
+let lastActiveAt = performance.now();             // last time the bow was handled or a shot came in
+const awake = {
+  on: false, lock: null, vid: null, armed: false, force: false, failed: false,
+  arm() {                                         // has to be called from a tap: a phone only lets a tap start a video
+    if (!this.armed) {
+      this.armed = true;
+      if (!("wakeLock" in navigator) && !(navigator.bluetooth && navigator.bluetooth.setScreenDimEnabled)) {
+        try {
+          const v = document.createElement("video");
+          v.setAttribute("title", "Anchor"); v.setAttribute("playsinline", "");
+          for (const [type, src] of [["webm", NS_WEBM], ["mp4", NS_MP4]]) { const s = document.createElement("source"); s.src = src; s.type = "video/" + type; v.appendChild(s); }
+          v.addEventListener("loadedmetadata", () => {
+            if (v.duration <= 1) v.setAttribute("loop", "");                                    // the webm clip
+            else v.addEventListener("timeupdate", () => { if (v.currentTime > 0.5) v.currentTime = Math.random(); });   // the mp4 clip
+          });
+          v.addEventListener("pause", () => { this.on = false; });
+          this.vid = v;
+          const p = v.play();                                                                   // started by this tap, so it may be started again later without one
+          if (p && p.then) p.then(() => { this.on = true; this.failed = false; if (!this.want()) this.stop(); }).catch(() => { this.failed = true; });
+        } catch (e) { this.failed = true; }
+      }
+    }
+    this.update();
+  },
+  want() {
+    const now = performance.now();
+    return !!S.awake && !document.hidden && (this.force || S.demo || (now - lastFrameAt < 120000 && now - lastActiveAt < 15 * 60000));
+  },
+  update() {
+    if (!this.armed) return;
+    const w = this.want();
+    if (w && !this.on) this.start(); else if (!w && this.on) this.stop();
+  },
+  start() {
+    const own = dimmer(false);
+    if ("wakeLock" in navigator) {
+      this.on = true;
+      navigator.wakeLock.request("screen").then(l => {
+        this.lock = l; this.failed = false;
+        l.addEventListener("release", () => { if (this.lock === l) { this.lock = null; this.on = false; } });
+        if (!this.want()) this.stop();
+      }).catch(() => { this.on = own; this.failed = !own; });
+    } else if (own) { this.on = true; this.failed = false; }
+    else if (this.vid) {
+      this.on = true;
+      const p = this.vid.play();
+      if (p && p.then) p.then(() => { this.failed = false; }).catch(() => { this.on = false; this.failed = true; });
+    }
+  },
+  stop() {
+    this.on = false; dimmer(true);
+    try { if (this.lock) { const l = this.lock; this.lock = null; l.release(); } } catch (e) {}
+    try { if (this.vid && !this.vid.paused) this.vid.pause(); } catch (e) {}
+  },
+  text() {
+    if (!S.awake) return "Off. The phone locks by its own timer, and shots taken while it is locked are not recorded.";
+    if (!this.armed) return "Starts with your first tap on this page.";
+    if (this.failed) return "This browser did not allow it. Set Auto-Lock to Never in the phone's settings while you shoot.";
+    if (this.on) return "On. The screen stays awake while the sensor is sending. If it goes dark anyway, set Auto-Lock to Never in the phone's settings while you shoot.";
+    return "Ready. It stays awake while the sensor is sending, and lets the phone lock 15 minutes after the bow was last moved.";
+  },
+};
+
+/* ---------- demo generator ---------- */
+const demo = { t: 0, phase: "idle", pt: 0, hold: 2.5, vx: 0, vy: 0, cant: 0, inc: 0, ox: 0, oy: 0, relx: 0, rely: 0, sh: 0 };
+function demoStep() {
+  const D = demo; D.t += DT; D.pt += DT;
+  let wy = 0, wp = 0, flags = 0;   // yaw rate, pitch rate (deg/s); + yaw = aim left, + pitch = nose down
+  const rnd = () => Math.random() * 2 - 1;
+  if (D.phase === "idle") {
+    D.vx = D.vx * 0.97 + rnd() * 0.5; D.vy = D.vy * 0.97 + rnd() * 0.5; wy = D.vx; wp = D.vy;
+    D.inc += (-20 - D.inc) * 0.01;
+    if (D.pt > 2) { D.phase = "draw"; D.pt = 0; }
+  } else if (D.phase === "draw") {
+    wy = 40 * Math.sin(D.pt * 5) + rnd() * 5; wp = -35 * Math.cos(D.pt * 3) + rnd() * 5;
+    D.inc += (2 - D.inc) * 0.05;
+    if (D.pt > 1.4) { D.phase = "hold"; D.pt = 0; D.hold = 1.2 + Math.random() * 2.5;
+      D.cant = rnd() * 2.2; D.sh = 0.4 + Math.random() * 1.3; D.ox = D.oy = 0;
+      D.relx = rnd() * 0.08; D.rely = rnd() * 0.06; }
+  } else if (D.phase === "hold") {
+    const settle = Math.exp(-D.pt * 4);
+    const nx = D.ox * 0.95 + rnd() * D.sh * 0.04, ny = D.oy * 0.95 + rnd() * D.sh * 0.04;
+    wy = (nx - D.ox) / DT + settle * 18 * Math.sin(D.pt * 9) + 0.3 * Math.sin(D.t * 7.3) * D.sh;
+    wp = (ny - D.oy) / DT + settle * 14 * Math.cos(D.pt * 8) + 0.3 * Math.cos(D.t * 6.1) * D.sh;
+    D.ox = nx; D.oy = ny;
+    if (D.pt > D.hold - 0.12) { wy -= D.relx / 0.12; wp -= D.rely / 0.12; }
+    if (D.pt >= D.hold) { D.phase = "shot"; D.pt = 0; flags = 1; }
+  } else if (D.phase === "shot") {
+    if (D.pt < 0.1) { wy = rnd() * 300; wp = 250 + rnd() * 200; }
+    else { wp = 45 * Math.exp(-(D.pt - 0.1) * 3); wy = (D.sh - 0.8) * 6 * Math.exp(-D.pt * 2); }
+    D.inc -= wp * DT; D.cant *= 0.98;
+    if (D.pt > 2) { D.phase = "idle"; D.pt = 0; }
+  }
+  const th = D.inc * D2R, ph = D.cant * D2R;
+  const a = [Math.sin(th), Math.sin(ph) * Math.cos(th), Math.cos(ph) * Math.cos(th)];
+  if (flags) { a[0] += 18; }
+  const d = [0, wp * DT, wy * DT];    // device frame: x forward, y left, z up
+  processFrame(d, a, flags);
+}
+function startDemo() {
+  stopDemo(); setConn("demo"); battery = 87; batMsg = null; batWarned = 0; batSay = "";
+  demoTimer = setInterval(() => {              // the demo's made-up sensor sits x forward, y left, z up
+    const U = S.U, F = S.F, L = S.L, go = gOff; S.U = [0, 0, 1]; S.F = [1, 0, 0]; S.L = [0, 1, 0]; gOff = 0;
+    for (let k = 0; k < 5; k++) demoStep();
+    S.U = U; S.F = F; S.L = L; gOff = go; frameRate = 100;
+  }, 50);
+}
+function stopDemo() { if (demoTimer) { clearInterval(demoTimer); battery = null; } demoTimer = null; }
+function applyMode() {                          // switch between the sensor and the demo (the demo has its own shot list)
+  shots = S.demo ? demoShots : realShots; shotView = shots.length - 1; viewSess = null; guideMode = null;
+  gapAt = head; lastZk = head; pending = []; stillFrames = 0; weak = null; weakCand = null; creepZeroed(1e4);
+  if (S.demo) { btClose(); connected = false; startDemo(); }
+  else { stopDemo(); connect(); }
+  updateSetupText(); renderShot(); renderSession(); showLast();
+}
+
+/* ---------- calibration: hands free, step 1 at full draw ---------- */
+// Turn rate over a short window, from the running sum of the gyro's turn per frame. Hand tremor
+// goes back and forth and cancels out over the window; a real move does not.
+const RN = 128, rsum = new Float32Array(RN * 3), rnow = [0, 0, 0];
+let rn = 0;
+function trackTurn(d) {
+  rnow[0] += d[0]; rnow[1] += d[1]; rnow[2] += d[2];
+  const i = (rn % RN) * 3; rsum[i] = rnow[0]; rsum[i + 1] = rnow[1]; rsum[i + 2] = rnow[2]; rn++;
+}
+function turnRate(k) {                          // deg/s over the last k frames, about each axis
+  if (rn <= k) return [99, 99, 99];
+  const i = ((rn - 1) % RN) * 3, j = ((rn - 1 - k) % RN) * 3;
+  return [0, 1, 2].map(n => (rsum[i + n] - rsum[j + n]) / (k * DT));
+}
+// A gyro whose zero is off reports an even turn that is not there. So a turn that goes on evenly for a second does not
+// count as moving the bow. If it is real after all, gravity shows it: levelDrift() looks at that before a reading is used.
+function calmRate() {
+  const q = turnRate(30), v = turnRate(100), slide = Math.hypot(...v);
+  return Math.min(Math.hypot(...q), slide < CAL_SLIDE ? Math.hypot(...sub3(q, v)) : 99);
+}
+function wander(p) {                            // degrees a path of turns strays from an even slide
+  const n = p.length - 1; let m = 0;
+  for (let k = 5; k < n; k += 5) m = Math.max(m, Math.hypot(...[0, 1, 2].map(i => p[k][i] - p[0][i] - (p[n][i] - p[0][i]) * k / n)));
+  return m;
+}
+const levelDrift = buf => angDeg(mean3(buf.slice(0, 30)), mean3(buf.slice(-30)));      // degrees gravity moved from the first third of a second to the last
+const mean3 = buf => { const s = [0, 0, 0]; buf.forEach(a => { s[0] += a[0]; s[1] += a[1]; s[2] += a[2]; }); return scl3(s, 1 / buf.length); };
+function blockSpread(buf) {                     // how far 0.1 s averages wander from the mean, in g
+  const m = mean3(buf); let mx = 0;
+  for (let k = 0; k + 10 <= buf.length; k += 10) mx = Math.max(mx, Math.hypot(...sub3(mean3(buf.slice(k, k + 10)), m)));
+  return mx;
+}
+const angDeg = (a, b) => Math.acos(clamp(dot(norm(a), norm(b)), -1, 1)) * R2D;
+
+// Voice and beeps, so you can calibrate with both hands on the bow. A phone only lets a page make sound
+// after a tap, which the Start button provides.
+const voice = {
+  ctx: null, last: null,
+  unlock() {
+    try { this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state !== "running") this.ctx.resume(); } catch (e) {}
+  },
+  say(t, done) {                                // done runs once when the phone has finished saying it (or can't say it)
+    let fired = false;
+    const once = () => { if (!fired) { fired = true; if (done) done(); } };
+    try {
+      const ss = window.speechSynthesis;
+      if (!ss) { setTimeout(once, 2500); return; }
+      const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 1;
+      u.onend = once; u.onerror = once;
+      this.last = u;                            // keep it alive until it has been spoken
+      if (ss.speaking || ss.pending) { ss.cancel(); setTimeout(() => { try { ss.speak(u); } catch (e) { once(); } }, 150); }
+      else ss.speak(u);
+    } catch (e) { setTimeout(once, 2500); }
+  },
+  beep(f = 880, ms = 90, after = 0, vol = 0.5) {
+    try {
+      const c = this.ctx; if (!c) return;
+      const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + after;
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + ms / 1000);
+      o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + ms / 1000 + 0.05);
+    } catch (e) {}
+  },
+  tick() { this.beep(660, 40, 0, 0.2); },       // soft tick: "measuring, keep holding"
+  spoke: false,                                 // an iPhone only speaks by itself later if it has spoken once from a tap
+  sayNow(t, done) { this.spoke = true; guideMode = null; this.unlock(); this.say(t, done); },   // call this one from a tap
+  chime(score) {                                // two quick notes after a shot: up for a good one, down for a poor one
+    const f = score >= 85 ? 1047 : score >= 70 ? 880 : score >= 50 ? 698 : 523;
+    this.beep(f, 90, 0, 0.35); this.beep(score >= 70 ? f * 1.25 : f * 0.8, 150, 0.11, 0.35);
+  },
+};
+
+const CAL_STEADY = 6.0;      // deg/s over 0.3 s. Tremor and a normal float at full draw pass, a real move does not
+const CAL_SLIDE = 8.0;       // deg/s over a second. An even slide up to this can be the gyro's zero
+const CAL_DRIFT = 1.5;       // degrees gravity may move during the one second that gets averaged. The aim may stray half as much again
+const CAL_TILT = 15;         // degrees the bow has to be tipped down for step 2
+const CAL_HOLD_S = 12;       // seconds after the countdown to get one steady second at full draw
+const CAL_TIP_S = 45;        // seconds after that to let down and hold the bow tipped down
+const cal = { st: "idle", run: 0, n: 15, end: 0, tHold: 0, tCap: 0, listenAt: 0, lastFrame: 0, moved: false, a0: null, buf: [], path: [],
+  steady: 0, tilted: 0, nosed: 0, u1: null, g1: 1, said: {}, beeped: 99, keep: null, timer: null,
+  start() {
+    if (S.demo) { toast(PREVIEW ? "Calibration needs the sensor. This browser has no Bluetooth, so it only shows the demo." : "Turn Demo off to calibrate", 3000); return; }
+    if (!connected) { toast("Connect the sensor first"); return; }
+    voice.unlock();
+    const n = +S.calDelay || 15, now = performance.now();
+    Object.assign(this, { st: "count", run: this.run + 1, n, end: now + n * 1000, tHold: 0, tCap: 0, listenAt: 0, lastFrame: now, moved: false,
+      a0: null, buf: [], path: [], steady: 0, tilted: 0, nosed: 0, u1: null, said: {}, beeped: 99, keep: null });
+    voice.sayNow(`Calibrating. Draw and aim. You have ${n} seconds.`);
+    calScreen("count");
+    clearInterval(this.timer); this.timer = setInterval(() => this.tick(), 100);
+    awake.force = true; awake.arm();
+  },
+  stop() {
+    clearInterval(this.timer); this.timer = null;
+    awake.force = false; awake.update();
+  },
+  tick() {
+    const now = performance.now();
+    if (this.st === "count") {
+      const rem = Math.max(0, Math.ceil((this.end - now) / 1000));
+      $("calBig").textContent = rem;
+      for (const k of [20, 10, 5]) if (rem === k && !this.said[k] && this.n - k >= 5) { this.said[k] = true; voice.say(k === 5 ? "Five" : k + " seconds"); }
+      if (rem >= 1 && rem <= 3 && rem < this.beeped) { this.beeped = rem; voice.beep(880, 90); }
+      if (now >= this.end) {
+        this.st = "hold"; this.tHold = now; this.buf = []; this.steady = 0;
+        voice.beep(1320, 220); voice.say("Hold steady."); calScreen("hold");
+      }
+      return;
+    }
+    if (this.st !== "hold" && this.st !== "letdown" && this.st !== "tip") return;
+    if (now - this.lastFrame > 6000) return this.fail("Lost the sensor. Check its battery and keep the phone close, then tap Start.", "Lost the sensor.");
+    if (this.st === "hold") {
+      if (!this.moved && !this.said.pick && now - this.tHold > 2500) { this.said.pick = true; voice.say("Pick up the bow and draw."); }
+      if (now - this.tHold > CAL_HOLD_S * 1000) {
+        if (!this.moved) return this.fail("The bow never moved. Is the sensor on the bow? Tap Start to try again.", "The bow never moved. Try again.");
+        if (this.tilted > 100) return this.fail("The bow was steady, but the sensor box was not level. It has to hang straight under the stabilizer, or sit straight on top of it. Check the mount, then tap Start.", "The sensor box is not level. Look at the screen.");
+        if (this.nosed > 100) return this.fail("The bow was steady, but pointing down or up. At full draw, aim at a target that is about level with you, and hold. If you let down before the two beeps, tap Start and go again.", "The bow was not aimed level. Try again.");
+        return this.fail("It never got one steady second at full draw. Let down and rest, then tap Start. If you were not at full draw yet when it beeped, pick a longer time.", "No steady hold. Let down and try again.");
+      }
+    } else if (now - this.tCap > CAL_TIP_S * 1000)
+      return this.fail("It never saw the bow held still and pointed at the ground. Tap Start to try again.", "Tap Start to try again.");
+  },
+  feed(d, a) {
+    const now = performance.now(); this.lastFrame = now;
+    if (this.st !== "count" && this.st !== "hold" && this.st !== "letdown" && this.st !== "tip") return;
+    if (!this.a0) this.a0 = a.slice();
+    const rate = calmRate();
+    if ((this.st === "count" || this.st === "hold") && (Math.hypot(...turnRate(30)) > 20 || angDeg(a, this.a0) > 10)) this.moved = true;
+    if (this.st === "count") return;
+    if (this.st === "hold") {
+      // Level deck: the box hangs under the stabilizer or sits on top of it, and the bow is upright.
+      // Aimed level: the boards' X arrow points at the target, so a bow that hangs down or points up shows on X.
+      const mag = Math.hypot(a[0], a[1], a[2]) || 1;
+      const upright = Math.abs(a[2]) / mag > 0.8, level = Math.abs(a[0]) / mag < 0.34;   // aimed within about 20 degrees of level
+      const calm = this.moved && rate < CAL_STEADY;
+      if (calm && !upright) this.tilted++; else if (calm && !level) this.nosed++;
+      if (calm && upright && level) {
+        if (++this.steady > 30) {
+          if (!this.buf.length || wander(this.path) > 1.5 * CAL_DRIFT) { this.buf = []; this.path = []; }   // first frame, or it wandered: start the second over
+          this.buf.push(a.slice()); this.path.push(rnow.slice());
+          if (this.buf.length === 34 || this.buf.length === 67) voice.tick();
+        }
+      } else { this.steady = 0; this.buf = []; }
+      $("calBar").style.width = Math.min(100, this.buf.length) + "%";
+      if (this.buf.length >= 100) {
+        if (blockSpread(this.buf) > 0.05 || levelDrift(this.buf) > CAL_DRIFT) { this.buf.splice(0, 30); this.path.splice(0, 30); return; }      // not quite: look at a second that begins 0.3 s later
+        const m1 = mean3(this.buf); this.g1 = Math.hypot(m1[0], m1[1], m1[2]);
+        this.u1 = norm(m1); this.st = "letdown"; this.tCap = now; this.buf = []; this.steady = 0;
+        const run = this.run;
+        this.listenAt = now + 9000;             // in case the phone never reports that it finished talking
+        voice.beep(1320, 120); voice.beep(1760, 160, 0.16);
+        voice.say("Got it. Let down. Now point the bow at the ground a few steps ahead, bubble level, and hold still.",
+          () => { if (this.run === run && this.st === "letdown") this.listenAt = Math.min(this.listenAt, performance.now() + 500); });
+        calScreen("letdown");
+      }
+      return;
+    }
+    // Step 2 looks only at where gravity points, so it does not matter how the bow got there.
+    const tipped = rate < CAL_STEADY && angDeg(a, this.u1) >= CAL_TILT;
+    if (this.st === "letdown") {
+      $("calBar").style.width = "0%";
+      if (now >= this.listenAt && tipped) { if (++this.steady > 50) { this.st = "tip"; this.buf = []; this.path = []; voice.tick(); } }
+      else this.steady = 0;
+      return;
+    }
+    if (this.st === "tip") {
+      if (!tipped || wander(this.path) > 3 * CAL_DRIFT) { this.st = "letdown"; this.steady = 0; this.buf = []; return; }
+      this.buf.push(a.slice()); this.path.push(rnow.slice());
+      if (this.buf.length === 34 || this.buf.length === 67) voice.tick();
+      $("calBar").style.width = Math.min(100, this.buf.length) + "%";
+      if (this.buf.length >= 100) {
+        if (blockSpread(this.buf) > 0.05 || levelDrift(this.buf) > 2 * CAL_DRIFT) { this.st = "letdown"; this.steady = 0; this.buf = []; return; }
+        this.finish();
+      }
+    }
+  },
+  finish() {
+    // Up at full draw is U. Tipping the front of the bow down moves "up" toward the back of the bow,
+    // so the axis the two readings turned about is the bow's left-right axis, and it points left.
+    const U = this.u1, u2 = norm(mean3(this.buf)), g = +(this.g1 || 1).toFixed(4);
+    const Lg = norm(cross(u2, U)), Fg = norm(cross(Lg, U));
+    const res = { U, F: Fg, L: Lg, g, calibrated: true };    // from gravity alone. Used only for "Keep this result anyway".
+    // The box goes on the bow with the sensor boards' X arrow toward the target. A result that says otherwise
+    // usually means the bow leaned sideways or tipped up. It can still be kept, in case the sensor is mounted another way.
+    if (Math.abs(Lg[0]) > 0.6) return this.fail("The bow leaned to the side instead of tipping forward. Point the front of the bow at the ground with the bubble level, and hold. Tap Start to try again.", "The bow leaned sideways. Try again.", res);
+    if (Fg[0] < 0) return this.fail("It looks like the front of the bow went up, not down. Point it at the ground a few steps ahead of you. Tap Start to try again.", "Tip the bow down, not up. Try again.", res);
+    // Tipping the bow has now shown which way is forward. For the exact direction, use the boards' X arrow: it runs along
+    // the stabilizer, which is square to the bow, while a bow tipped by hand always leans a few degrees, and every
+    // degree of lean would put about two degrees of twist into left and right.
+    const F = norm(sub3([1, 0, 0], scl3(U, U[0]))), L = cross(U, F);
+    this.apply({ U, F, L, g, calibrated: true });
+    voice.beep(1320, 120); voice.beep(1568, 120, 0.15); voice.beep(1976, 220, 0.3);
+    voice.say("Done. The mount is calibrated.");
+  },
+  apply(res) {
+    activeBow().cal = res; useBow(activeBow().id);
+    this.keep = null; this.st = "done"; this.stop(); guideMode = null;
+    calScreen("done");
+  },
+  fail(msg, spoken, keep) {
+    this.st = "fail"; this.keep = keep || null; this.stop();
+    voice.beep(330, 350); voice.say(spoken);
+    calScreen("fail", msg);
+  },
+};
+function calScreen(step, err) {
+  const T = $("calTitle"), P = $("calText"), go = $("calGo"), big = $("calBig");
+  const lit = { ready: 0, count: 1, hold: 1, letdown: 2, done: 3, fail: 0 }[step] || 0;
+  ["st1", "st2", "st3"].forEach((id, k) => $(id).className = k < lit ? "on" : "");
+  $("calDelayRow").style.display = step === "ready" || step === "fail" ? "" : "none";
+  go.style.display = step === "ready" || step === "fail" ? "" : "none";
+  $("calKeep").style.display = step === "fail" && cal.keep ? "" : "none";
+  $("calCancel").textContent = step === "done" ? "Done" : "Cancel"; $("calCancel").className = step === "done" ? "btn" : "btn sec";
+  if (step !== "count") big.textContent = "";
+  $("calBar").style.width = "0%";
+  $("calBar").parentNode.style.visibility = step === "hold" || step === "letdown" ? "visible" : "hidden";
+  if (step === "ready") { T.textContent = "Hands free calibration"; go.textContent = "Start";
+    P.innerHTML = "<ol><li>Volume up. Set the phone where you can hear it.</li><li>Tap Start, pick up the bow and draw. Be at full draw, aimed at the target with the sight bubble level, before the countdown ends.</li><li>Hold. Soft ticks mean it is measuring. Two rising beeps mean it has it.</li><li>Let down (don't shoot). Point the bow at the ground a few steps ahead, bubble still level, and hold until it says done.</li></ol>If it says Got it before you were at full draw, tap Cancel and start again with more time."; }
+  if (step === "count") { T.textContent = "Get to full draw"; P.textContent = "Draw and aim at the target with the bubble level. Measuring starts when the countdown ends."; }
+  if (step === "hold") { T.textContent = "Hold steady at full draw"; P.textContent = "Aim at the target, bubble level, and hold. The bar fills while it measures. It needs one steady second."; }
+  if (step === "letdown") { T.textContent = "Let down, then point at the ground"; P.textContent = "Let the string down (don't shoot). Point the front of the bow at the ground a few steps ahead of you, keep the bubble level, and hold it still."; }
+  if (step === "done") { T.textContent = "Calibrated"; P.textContent = "Level now means the way you held the bow at full draw, and left, right, up and down read correctly for this bow. Do it again only if you move the sensor."; }
+  if (step === "fail") { T.textContent = "Try again"; go.textContent = "Start"; P.textContent = err; }
+}
+function openCal() {
+  if (S.demo) { toast(PREVIEW ? "Calibration needs the sensor. This browser has no Bluetooth, so it only shows the demo." : "Turn Demo off to calibrate", 3000); return; }
+  if (!connected) { toast("Connect the sensor first"); return; }
+  if (devDisagree) { toast("Fix the sensor boards first: one is turned compared to the others", 4000); return; }
+  $("calDelay").value = String(S.calDelay || 15);
+  if (!$("calDelay").value) $("calDelay").value = "15";
+  $("calModal").classList.add("show"); calScreen("ready");
+}
+$("calDelay").onchange = () => { S.calDelay = +$("calDelay").value; saveSettings(); };
+$("calGo").onclick = () => cal.start();
+$("calKeep").onclick = () => { if (cal.keep) cal.apply(cal.keep); };
+$("calCancel").onclick = () => {
+  if (cal.st === "count" || cal.st === "hold" || cal.st === "letdown" || cal.st === "tip") voice.say("Calibration canceled.");
+  cal.stop(); cal.st = "idle"; cal.keep = null; $("calModal").classList.remove("show"); updateSetupText();
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && (cal.st === "count" || cal.st === "hold" || cal.st === "letdown" || cal.st === "tip"))
+    cal.fail("The screen turned off, so the calibration stopped. Keep the screen on (set Auto-Lock to 5 minutes or Never), then tap Start.", "Calibration stopped.");
+});
+
+/* ---------- drawing helpers ---------- */
+function prep(cv) {
+  if (!cv.dataset.h) cv.dataset.h = cv.getAttribute("height");
+  const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = +cv.dataset.h;
+  if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); cv.style.height = h + "px"; }
+  const c = cv.getContext("2d"); c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, w, h); return [c, w, h];
+}
+function niceRadius(maxIn) { const steps = [1, 2, 3, 4, 6, 8, 12, 16, 24, 36]; return steps.find(s => s >= maxIn) || 48; }
+function drawTarget(c, cx, cy, R, radIn, shown) {      // shown: the radius on the screen right now, while the scale is changing
+  const rings = 5, m = radIn / (shown || radIn);
+  c.save(); c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fillStyle = "#1f2822"; c.fill(); c.clip();
+  for (let k = Math.max(rings, Math.min(24, Math.ceil(rings / m))); k >= 1; k--) {
+    c.beginPath(); c.arc(cx, cy, R * m * k / rings, 0, Math.PI * 2);
+    c.fillStyle = k <= 1 ? "#3b3418" : k <= 2 ? "#2d3324" : "#1f2822"; c.fill();
+    c.strokeStyle = "#3d4b41"; c.lineWidth = 1; c.stroke();
+  }
+  c.restore();
+  c.strokeStyle = "#3d4b41"; c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.moveTo(cx - R, cy); c.lineTo(cx + R, cy); c.moveTo(cx, cy - R); c.lineTo(cx, cy + R); c.stroke();
+  c.fillStyle = "#93a297"; c.font = "11px -apple-system,sans-serif"; c.textAlign = "left";
+  c.fillText(+(radIn / rings).toFixed(1) + '" rings', cx - R + 4, cy - R + 14);
+}
+
+/* ---------- live view ---------- */
+// The sensor knows how the bow turns, not where the target is. So the target follows the aim by itself, slowly in a hold
+// (the float shows) and quickly in a sweep, and it picks its own scale: the dot is always on it, and the rings say how
+// big the movement is. All of it goes by the clock, not by drawn frames: a phone in Low Power Mode draws half as many.
+const SCALES = [3, 6, 12, 24, 48, 96, 192];       // inches from the middle to the edge
+const view = { x: 0, y: 0, sx: 0, sy: 0, rad: 6, want: 6, roomAt: 0, needs: [], at: -1e9 };       // sx, sy: what the aim does steadily (deg/s)
+let shotFlashUntil = 0;
+function showLast() {             // the newest score, on the Live tab
+  const sh = shots[shots.length - 1];
+  $("liveLast").textContent = sh ? sh.score : "--"; $("liveLast").style.color = sh ? scoreColor(sh.score) : "";
+}
+const seenX = k => g(B.x, k) + view.sx * (head - 1 - k) * DT, seenY = k => g(B.y, k) + view.sy * (head - 1 - k) * DT;      // the path without the slide
+function followAim(now) {
+  const fresh = now - view.at > 1000 || head - gapAt < 3, dt = clamp((now - view.at) / 1000, 0.001, 0.25); view.at = now;
+  if (fresh) { view.x = aimX; view.y = aimY; view.sx = creep.x; view.sy = creep.y; }
+  // How fast the aim travels, looked at over a second: a float goes back and forth and comes to little, a sweep does not.
+  const k = Math.min(100, head - gapAt - 1);
+  const rx = k > 10 ? (aimX - g(B.x, head - 1 - k)) / (k * DT) : view.sx, ry = k > 10 ? (aimY - g(B.y, head - 1 - k)) / (k * DT) : view.sy;
+  // Right after a sweep the target is still behind: it closes the gap first, and then stands (nearly) still for the hold.
+  let gx = 0, gy = 0; const m = Math.min(25, head - gapAt - 1); for (let j = head - m; j < head; j++) { gx += seenX(j) / m; gy += seenY(j) / m; }
+  const gap = m > 0 && !fresh ? Math.hypot(gx - view.x, gy - view.y) : 0;
+  const v = Math.max(Math.hypot(rx - view.sx, ry - view.sy), 3 * gap), f = 1 - Math.exp(-dt / clamp(0.6 / Math.max(v, 0.01), 0.12, 1.5));
+  // What goes on evenly for a couple of seconds is a slide (or he is following something). The target goes along with it.
+  // It lets go quicker than it picks up: when the bow turns less than the slide would, there was no slide.
+  const slow = Math.hypot(rx, ry) < 8, ease = (old, now) => old + ((slow ? now : 0) - old) * (1 - Math.exp(-dt / (slow && now * old > 0.6 * old * old ? 1.8 : 0.7)));
+  view.sx = ease(view.sx, rx); view.sy = ease(view.sy, ry);
+  if (!fresh) { view.x += view.sx * dt; view.y += view.sy * dt; }
+  view.x += (aimX - view.x) * f; view.y += (aimY - view.y) * f;
+  // The scale: what the last 0.4 s need. Bigger at once. Much smaller within a quarter of a second, so the float shows from
+  // the start of a hold. One step smaller only after a while, so it does not go back and forth between two during a hold.
+  const ipd = inPerDeg(), dist = j => Math.hypot(seenX(j) - view.x, seenY(j) - view.y) * ipd;
+  let far = 0; for (let j = Math.max(gapAt, head - 40); j < head; j++) far = Math.max(far, dist(j));
+  const least = S.dist <= 12 ? 0 : 1, last = SCALES.length - 1, is = SCALES.indexOf(view.want);
+  const fits = part => { const i = SCALES.findIndex(s => s * part >= far); return Math.max(least, i < 0 ? last : i); };
+  const need = fits(0.6), to = i => { view.want = SCALES[i]; view.roomAt = now; };
+  view.needs.push([now, need]); while (now - view.needs[0][0] > 250) view.needs.shift();
+  const lately = Math.max(...view.needs.map(n => n[1]));
+  if (fits(0.88) > is) to(fits(0.88));
+  else if (need >= is) view.roomAt = now;
+  else if (now - view.needs[0][0] > 180 && is - lately > 1 || now - view.roomAt > 1200) to(lately);
+  view.rad = fresh ? view.want : view.rad * Math.pow(view.want / view.rad, 1 - Math.exp(-dt / 0.12));
+  if (head > gapAt) view.rad = Math.max(view.rad, dist(head - 1) / 0.9);      // whatever happens, the dot stays on the target
+}
+function drawLive() {
+  // status text
+  const now = performance.now(), ph = phase();
+  const fresh = now - lastFrameAt < 700, held = !fresh && ph === "back" && head > 2;      // held: a short break. Keep the last picture, dimmed
+  const st = $("liveState"), sb = $("liveSub");
+  const say = (cls, t, s) => { const c = "state " + cls; if (st.className !== c) st.className = c; if (st.textContent !== t) st.textContent = t; if (sb.textContent !== s) sb.textContent = s; };
+  if (S.demo && !fresh) say("move", "Waiting", "Starting the demo");
+  else if (!fresh && noChip()) say("move", "Waiting", boardsHeard(boards) ? "The motion boards can't be read" : "The motion boards do not answer");
+  else if (held) say("move", "Reconnecting", "Nothing is lost. It picks up where it left off.");
+  else if (!fresh) say("move", ph === "try" ? "Connecting" : "Waiting", ph === "try" ? "Looking for the sensor" : connected ? "Connected. Waiting for data." : everConnected ? "The sensor does not answer. Still trying." : "No sensor yet");
+  else if (now < shotFlashUntil) say("shot", "Shot", "Working out the score");
+  else if (deviceZeroing) say("move", "Zeroing", "Keep the bow still");
+  else if (devDisagree) say("shot", "Check sensors", "The sensor boards disagree. One is mounted turned. See the build guide.");
+  else if (devStill && !S.demo) say("move", "Resting", "Bow is sitting still. Gyro zeroed.");
+  else if (stillFrames > 30) say("aim", "Holding " + (stillFrames * DT).toFixed(1) + " s", "Steady on target");
+  else say("move", "Ready", !S.demo && S.calibrated && !currentRange() ? "Shoot an arrow. The score comes up about a second later." : "Draw and settle on the target");
+
+  // scope
+  const [c, w, h] = prep($("scope")); if (w < 20) return;
+  const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 8, show = (fresh || held) && head > 2;
+  if (fresh && head > 2) followAim(now); else if (!held) { view.want = view.rad = S.dist <= 12 ? 3 : 6; }
+  c.save(); if (held) c.globalAlpha = 0.45;
+  drawTarget(c, cx, cy, R, view.want, view.rad);
+  const scale = `${view.want}" radius at ${S.dist} yd`; if ($("scopeScale").textContent !== scale) $("scopeScale").textContent = scale;
+  if (show) {
+    const k0 = Math.max(head - 120, head - N + 1, Math.min(gapAt, head - 1)), z = inPerDeg() / view.rad * R;
+    c.save(); c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.clip();
+    c.lineWidth = 2; c.lineCap = "round";
+    let px = null, py = null;
+    for (let k = k0; k < head; k++) {
+      const x = cx + (seenX(k) - view.x) * z, y = cy - (seenY(k) - view.y) * z;
+      if (px !== null) { const f = (k - k0) / (head - k0); c.strokeStyle = `rgba(242,140,40,${0.1 + 0.9 * f})`; c.beginPath(); c.moveTo(px, py); c.lineTo(x, y); c.stroke(); }
+      px = x; py = y;
+    }
+    if (px !== null) { c.fillStyle = "#fff"; c.beginPath(); c.arc(px, py, 5, 0, Math.PI * 2); c.fill(); }
+    view.px = px; view.py = py;
+    c.restore();
+  }
+  c.restore();
+  // level and angle
+  const cant = show ? avgRecent(B.cant, 15) : 0, inc = show ? avgRecent(B.inc, 15) : 0;
+  drawLevel(cant, show); drawIncline(inc, show);
+  $("cantTxt").textContent = show ? (Math.abs(cant) < 0.3 ? "Level" : Math.abs(cant).toFixed(1) + "\u00b0 " + (cant > 0 ? "right" : "left")) : "--";
+  $("cantTxt").style.color = !fresh ? "" : Math.abs(cant) < 1 ? "var(--good)" : Math.abs(cant) < 2.5 ? "var(--ok)" : "var(--bad)";
+  $("incTxt").textContent = show ? Math.abs(inc).toFixed(0) + "\u00b0 " + (inc >= 0 ? "up" : "down") : "--";
+}
+function avgRecent(arr, n) { let s = 0; for (let k = head - n; k < head; k++) s += g(arr, k); return s / n; }
+function drawLevel(cant, on) {
+  const [c, w, h] = prep($("level")); if (w < 20) return;
+  const cx = w / 2, cy = h - 8, R = Math.min(w / 2 - 10, h - 16);
+  c.lineWidth = 8; c.lineCap = "round";
+  c.strokeStyle = "#2c3830"; c.beginPath(); c.arc(cx, cy, R, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
+  c.strokeStyle = "rgba(95,211,138,.35)"; c.beginPath(); c.arc(cx, cy, R, Math.PI * 1.5 - 0.05, Math.PI * 1.5 + 0.05); c.stroke();
+  if (!on) return;
+  // The line is the bow seen from behind: it leans the way the bow leans (this is not a bubble, which runs the other way).
+  const a = Math.PI * 1.5 + clamp(cant, -10, 10) / 10 * Math.PI * 0.3;
+  const col = Math.abs(cant) < 1 ? "#5fd38a" : Math.abs(cant) < 2.5 ? "#e5c44a" : "#ef5b4c";
+  c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke();
+  c.fillStyle = col; c.beginPath(); c.arc(cx + Math.cos(a) * R, cy + Math.sin(a) * R, 9, 0, Math.PI * 2); c.fill();
+}
+// The card on the Live tab that says what to do next. It goes away once there is nothing left to do but shoot.
+const sensorName = () => S.sensor && S.sensor.name || "Anchor-XXXX";
+let guideMode = null;
+function renderGuide() {
+  const fresh = performance.now() - lastFrameAt < 700;
+  if (weak && performance.now() - weak.at > 120000) weak = null;
+  const mode = S.demo ? (PREVIEW ? "preview" : "demo") : !fresh ? (noChip() ? "nochip" : phase() === "off" ? bt.dev ? "look" : "connect" : ["connect", "look", "nochip"].includes(guideMode) ? "" : guideMode || "") : !S.calibrated ? "cal" : weak ? "weak" : needTap() ? "arm" : "";
+  // the same ask on the other tabs, as a bar at the top (a shot can open the Shot tab before the tap was made)
+  const bar = $("tapBar"), showBar = mode === "arm" && curTab !== "live";
+  if (showBar) bar.textContent = S.sound ? "Tap here so the phone can say your scores" + (S.awake ? " and keep its screen on" : "") : "Tap here so the phone keeps its screen on";
+  bar.style.display = showBar ? "" : "none";
+  if (mode === guideMode) return;
+  guideMode = mode;
+  $("guide").style.display = mode ? "" : "none";
+  if (!mode) return;
+  const T = $("guideTitle"), P = $("guideText"), b1 = $("guideBtn"), b2 = $("guideBtn2");
+  b1.style.display = b2.style.display = "none";
+  if (mode === "connect") {
+    T.textContent = "Connect the sensor";
+    P.innerHTML = `<ol><li>Plug in the sensor's battery, or pick up the bow to wake it.</li><li>Turn on Bluetooth on this phone. You can stay on your own Wi-Fi.</li><li>Tap <b>Connect</b> and pick <b>${esc(sensorName())}</b> from the list.</li></ol>`;
+    b1.textContent = "Connect"; b1.style.display = ""; b1.onclick = btPick;
+    b2.textContent = "Try it without the sensor (demo)"; b2.style.display = ""; b2.onclick = () => setDemo(true);
+  } else if (mode === "look") {
+    T.textContent = `Looking for ${sensorName()}`;
+    P.textContent = "Plug in its battery, or pick up the bow to wake it, and keep the phone close. It connects by itself. If it stays away for a minute, tap the button and pick it from the list again.";
+    b1.textContent = "Pick it from the list"; b1.style.display = ""; b1.onclick = btPick;
+    b2.textContent = "Try it without the sensor (demo)"; b2.style.display = ""; b2.onclick = () => setDemo(true);
+  } else if (mode === "nochip") {
+    T.textContent = boardsHeard(boards) ? "Motion boards can't be read" : "Motion boards not found";
+    P.textContent = boardsText(boards);
+  } else if (mode === "cal") {
+    T.textContent = "Next: calibrate the mount";
+    P.textContent = "Once for each bow. It takes about a minute and is hands free: the phone talks you through it. Until it's done, level, left and right can read wrong.";
+    b1.textContent = "Calibrate"; b1.style.display = ""; b1.onclick = openCal;
+  } else if (mode === "arm") {
+    T.textContent = "Tap to start";
+    P.textContent = S.sound ? "One tap lets the phone say your scores" + (S.awake ? " and keep its screen on" : "") + " while you shoot. It says Ready, so you know the sound works."
+      : "One tap lets the phone keep its screen on while you shoot.";
+    b1.textContent = "Start"; b1.style.display = ""; b1.onclick = () => { if (S.sound) voice.sayNow("Ready."); };
+  } else if (mode === "weak") {
+    T.textContent = "Was that a shot?";
+    P.textContent = `The bow jolted ${weak.g.toFixed(1)} g after a steady hold, but the shot trigger is set to ${S.thr} g, so nothing was counted.`;
+    const to = weak.to;
+    b1.textContent = `Yes. Set the trigger to ${to} g`; b1.style.display = "";
+    b1.onclick = () => { S.thr = to; saveSettings(); sendCmd("thr:" + to); weak = null; guideMode = null; updateSetupText(); toast(`Shot trigger set to ${to} g. Shoot again.`, 3500); };
+    b2.textContent = "No, it was not a shot"; b2.style.display = "";
+    b2.onclick = () => { weakFloor = Math.min(S.thr, weak.g + 0.5); weak = null; guideMode = null; };
+  } else if (mode === "demo") {
+    T.textContent = "This is the demo";
+    P.textContent = "These shots are made up, so you can see how the app works. They are not saved.";
+    if (S.sound && !voice.spoke) { b1.textContent = "Hear the scores"; b1.style.display = ""; b1.onclick = () => voice.sayNow("Sound is on."); }
+    b2.textContent = "Leave the demo"; b2.style.display = ""; b2.onclick = () => setDemo(false);
+  } else {
+    T.textContent = IPHONE ? "Open this page in Bluefy" : "This browser has no Bluetooth";
+    P.textContent = (IPHONE ? "Safari and Chrome on an iPhone can't use Bluetooth. Get the free app Bluefy from the App Store, and open this same address in it." : "Open this page in Chrome or Edge, or on an iPhone in the free app Bluefy.") + " What you see here is the demo, with made-up shots.";
+    b2.textContent = "Copy the address"; b2.style.display = ""; b2.onclick = () => { const a = location.href.split("#")[0], no = () => toast(a, 9000); try { navigator.clipboard.writeText(a).then(() => toast("Copied. Paste it into Bluefy.", 3500), no); } catch (e) { no(); } };
+    if (S.sound && !voice.spoke) { b1.textContent = "Hear the scores"; b1.style.display = ""; b1.onclick = () => voice.sayNow("Sound is on."); }
+  }
+}
+function drawIncline(inc, on) {
+  const [c, w, h] = prep($("incl")); if (w < 20) return;
+  const cx = 18, cy = h / 2, L = w - 36;
+  c.strokeStyle = "#2c3830"; c.lineWidth = 2; c.setLineDash([4, 4]);
+  c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + L, cy); c.stroke(); c.setLineDash([]);
+  if (!on) return;
+  const a = -clamp(inc, -60, 60) * D2R;
+  c.strokeStyle = "#f28c28"; c.lineWidth = 5; c.lineCap = "round";
+  const len = Math.min(L, (h / 2 - 6) / Math.max(Math.abs(Math.sin(a)), 1e-3));
+  c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * len, cy + Math.sin(a) * len); c.stroke();
+  c.fillStyle = "#e9efe9"; c.beginPath(); c.arc(cx, cy, 5, 0, Math.PI * 2); c.fill();
+}
+
+/* ---------- shot view ---------- */
+let shotView = shots.length - 1;
+function stats(list) {
+  const ph = list.filter(s => s.ph);
+  const aim = ph.map(s => s.ph.aim), cyc = ph.map(s => s.ph.cycle);
+  const cons = ph.length >= 3 ? Math.round(clamp(100 - (sd(aim) / (mean(aim) || 1)) * 100 * 0.6 - (sd(cyc) / (mean(cyc) || 1)) * 100 * 0.4)) : null;
+  return { n: list.length, score: mean(list.map(s => s.score)), wob: mean(list.map(s => s.wobMrad)), rel: mean(list.map(s => s.relMrad)),
+    cant: mean(list.map(s => Math.abs(s.cant))), aim: mean(aim), aimSd: sd(aim), cycle: mean(cyc), cons, nph: ph.length,
+    draw: mean(ph.map(s => s.ph.draw)), drawSd: sd(ph.map(s => s.ph.draw)), settle: mean(ph.map(s => s.ph.settle)), settleSd: sd(ph.map(s => s.ph.settle)), cycleSd: sd(cyc) };
+}
+function renderConsistency(ss) {
+  const st = stats(ss);
+  $("consScore").textContent = st.cons === null ? "3 shots needed" : "timing " + st.cons + "%";
+  if (!st.nph) { $("consRows").innerHTML = '<div class="muted">No shots with phase timing yet.</div>'; return; }
+  const rows = [["Draw", st.draw, st.drawSd, "#b48cff"], ["Settle", st.settle, st.settleSd, "#59a8ff"], ["Aim", st.aim, st.aimSd, "#5fd38a"], ["Whole shot", st.cycle, st.cycleSd, "#e9efe9"]];
+  const mx = Math.max(...rows.map(r => r[1] + r[2]), 1);
+  $("consRows").innerHTML = rows.map(r => `<div style="margin:8px 0"><div class="setrow" style="margin:0 0 3px"><span>${r[0]}</span><span><b>${r[1].toFixed(1)} s</b> <span class="muted">&plusmn; ${r[2].toFixed(1)}</span></span></div>
+    <div style="position:relative;height:8px;background:var(--panel2);border-radius:4px"><div style="position:absolute;left:${Math.max(0, r[1] - r[2]) / mx * 100}%;width:${Math.max(1, Math.min(r[1] + r[2], mx) - Math.max(0, r[1] - r[2])) / mx * 100}%;top:0;bottom:0;background:${r[3]};opacity:.35;border-radius:4px"></div>
+    <div style="position:absolute;left:calc(${r[1] / mx * 100}% - 2px);width:4px;top:-2px;bottom:-2px;background:${r[3]};border-radius:2px"></div></div></div>`).join("");
+}
+let friend = null;
+function renderCompare() {
+  const box = $("compareBox");
+  if (!friend) { box.innerHTML = ""; return; }
+  const me = stats(sessionShots()), fr = stats(friend.shots || []);
+  const f1 = v => isFinite(v) ? v.toFixed(1) : "--";
+  const rows = [["Shots", me.n, fr.n], ["Avg score", Math.round(me.score) || "--", Math.round(fr.score) || "--"],
+    [`Hold float (${S.dist} yd)`, "\u00b1" + fmtIn(mradToIn(me.wob)), "\u00b1" + fmtIn(mradToIn(fr.wob))], ["Release move", fmtIn(mradToIn(me.rel)), fmtIn(mradToIn(fr.rel))],
+    ["Aim time", f1(me.aim) + " s", f1(fr.aim) + " s"], ["Timing consistency", me.cons === null ? "--" : me.cons + "%", fr.cons === null ? "--" : fr.cons + "%"],
+    ["Avg cant", f1(me.cant) + "\u00b0", f1(fr.cant) + "\u00b0"]];
+  box.innerHTML = `<div class="crow" style="font-weight:700"><span></span><span>${esc(S.name || "You")}</span><span>${esc(friend.name || "Friend")}</span></div>` +
+    rows.map(r => `<div class="crow"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join("") +
+    `<div class="sub" style="margin-top:6px">${esc(friend.name || "Friend")}: ${esc(friend.bow || "")}, ${new Date(friend.date).toLocaleDateString()}</div>`;
+}
+function download(name, text, type) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+// Everything that leaves the app goes through this sheet: save it as a file, or copy it when a phone won't save.
+// A friend's session comes in the same way: pick the file, or paste the text.
+let expFile = null, expMode = "out";
+function sheet(mode, title, text) {
+  expMode = mode; const t = $("expText"), out = mode === "out";
+  $("expTitle").textContent = title;
+  $("expSub").textContent = !out ? "Pick the file your friend sent. If they sent the text instead: copy it there, press and hold in this box, tap Paste, then tap Load."
+    : IPHONE && !canShareFile() ? "Tap Copy and paste it into a note, a message or an email."
+    : "Save it as a file. If nothing happens when you tap Save (the home screen app can't always save files), tap Copy and paste it into a note, a message or an email.";
+  $("expSave").style.display = out && IPHONE && !canShareFile() ? "none" : "";
+  t.value = text; t.readOnly = out; t.placeholder = out ? "" : "Paste your friend's session here";
+  $("expSave").textContent = out ? IPHONE ? "Save or send it" : "Save as a file" : "Pick a file";
+  $("expCopy").textContent = out ? "Copy it all" : "Load what I pasted";
+  $("expModal").classList.add("show"); t.scrollTop = 0;
+}
+function canShareFile() { try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [new File(["x"], "x.txt", { type: "text/plain" })] })); } catch (e) { return false; } }
+function saveFile(name, text, type) {
+  if (IPHONE && canShareFile()) navigator.share({ files: [new File([text], name, { type })] }).catch(e => { if (!e || e.name !== "AbortError") toast("That did not work here. Tap Copy instead.", 3500); });
+  else download(name, text, type);
+}
+function closeSheet() { $("expModal").classList.remove("show"); expFile = null; $("expText").value = ""; $("expText").blur(); }
+function exportText(title, name, text, type) { expFile = { name, text, type }; sheet("out", title, text); }
+function loadFriendText(txt) {
+  try {
+    const d = JSON.parse(txt);
+    if (!d || d.app !== "anchor" || !Array.isArray(d.shots)) throw 0;
+    friend = d; renderCompare(); closeSheet(); toast("Loaded " + String(d.name || "friend").slice(0, 30) + ". Scroll down to compare.", 3000);
+  } catch (e) { toast("That is not an Anchor session", 3000); }
+}
+$("expSave").onclick = () => { if (expMode === "in") $("friendFile").click(); else if (expFile) saveFile(expFile.name, expFile.text, expFile.type); };
+$("expCopy").onclick = () => {
+  const t = $("expText");
+  if (expMode === "in") { if (t.value.trim()) loadFriendText(t.value.trim()); else toast("Paste the text into the box first", 2500); return; }
+  const said = ok => toast(ok ? "Copied. Paste it into a note, a message or an email." : "This phone would not copy it. Press and hold in the box, then Select All and Copy.", 4500);
+  const oldWay = () => {
+    let ok = false;
+    try { t.focus(); t.select(); t.setSelectionRange(0, t.value.length); ok = document.execCommand("copy"); } catch (e) {}
+    try { window.getSelection().removeAllRanges(); t.blur(); } catch (e) {}
+    said(ok);
+  };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(() => said(true), oldWay);
+    else oldWay();
+  } catch (e) { oldWay(); }
+};
+$("expClose").onclick = closeSheet;
+function renderShot() {
+  if (!shots.length) {
+    $("shotEmpty").style.display = ""; $("shotView").style.display = "none";
+    $("shotEmpty").textContent = S.demo ? "The first demo shot shows up here in a few seconds." : "No shots yet. Shoot an arrow with the sensor on. Each shot shows up here about a second after the arrow leaves.";
+    return;
+  }
+  $("shotEmpty").style.display = "none"; $("shotView").style.display = "";
+  shotView = clamp(shotView, 0, shots.length - 1);
+  const sh = shots[shotView], info = shotInfo(shotView);
+  $("shotTitle").textContent = "Shot " + info.n + " of " + info.of;
+  $("shotTime").textContent = dayWord(sh.t) + ", " + timeWord(sh.t) + (S.bows.length > 1 && sh.bow ? "  \u00b7  " + bowName(sh.bow) : "") + (S.demo ? "  \u00b7  demo" : "");
+  $("prevShot").disabled = shotView <= 0; $("nextShot").disabled = shotView >= shots.length - 1;
+  drawScoreRing(sh.score);
+  $("scoreWord").textContent = scoreWord(sh.score); $("scoreWord").style.color = scoreColor(sh.score);
+  const d = info.avg === null ? null : Math.round(sh.score - info.avg);
+  $("scoreSub").textContent = d === null ? "First shot of the session" : d === 0 ? "Right on your session average" : `${Math.abs(d)} ${d > 0 ? "above" : "below"} your session average`;
+  const badges = [];
+  if (info.pb) badges.push("Personal best"); else if (info.bestToday) badges.push("Best of the session");
+  if (info.streak >= 3) badges.push(info.streak + " in a row at 80+");
+  $("badges").innerHTML = badges.map(b => `<span class="badge">${b}</span>`).join("");
+  $("fixLine").innerHTML = fixText(sh, info.fix);
+  $("subBars").innerHTML = [["Hold", sh.sHold], ["Release", sh.sRel], ["Level", sh.sCant], ["Follow", sh.sFol]].map(([n, v]) =>
+    `<div class="sb"><span>${n}</span><i><b style="width:${v}%;background:${scoreColor(v)}"></b></i><span>${v}</span></div>`).join("");
+  const wobIn = mradToIn(sh.wobMrad), relIn = mradToIn(sh.relMrad);
+  const M = [
+    ["Hold steadiness", "\u00b1" + fmtIn(wobIn), `pin float at ${S.dist} yd`, sh.sHold],
+    ["Release", fmtIn(relIn), relIn < 0.15 ? "clean" : ("moved the bow " + relDir(sh)).trim(), sh.sRel],
+    ["Time on target", sh.holdTime.toFixed(1) + " s", sh.shortHold ? "rushed" : "before the shot", sh.shortHold ? 50 : 90],
+    ["Cant", Math.abs(sh.cant).toFixed(1) + "\u00b0", Math.abs(sh.cant) < 0.3 ? "level" : "leaning " + sideWord(sh.cant), sh.sCant],
+    ["Follow through", Math.abs(sh.folX).toFixed(1) + "\u00b0", "side swing after the shot", sh.sFol],
+    ["Bow angle", Math.abs(sh.inc).toFixed(0) + "\u00b0", sh.inc >= 0 ? "uphill" : "downhill", 100]];
+  $("metrics").innerHTML = M.map(m => `<div class="stat"><div class="label">${m[0]}</div><div class="v" style="color:${m[3] < 100 ? scoreColor(m[3]) : "var(--text)"}">${m[1]}</div><div class="sub">${m[2]}</div></div>`).join("");
+  $("tips").innerHTML = tipsFor(sh).map(t => `<li>${t}</li>`).join("");
+  drawTrace(sh);
+  renderPhases(sh);
+}
+const PH = [["Draw", "#b48cff"], ["Settle", "#59a8ff"], ["Aim", "#5fd38a"], ["Release", "#f28c28"]];
+function renderPhases(sh) {
+  $("phaseCard").style.display = sh.ph ? "" : "none";
+  if (!sh.ph) return;
+  const v = [sh.ph.draw, sh.ph.settle, sh.ph.aim, 0.2], tot = v.reduce((a, b) => a + b, 0) || 1;
+  $("cycleTxt").textContent = sh.ph.cycle.toFixed(1) + " s from draw to shot";
+  $("phaseBar").innerHTML = PH.map((p, k) => `<i style="flex:${Math.max(v[k], 0.05) / tot};background:${p[1]}">${v[k] / tot > 0.14 ? p[0] : ""}</i>`).join("");
+  $("phaseLegend").innerHTML = PH.map((p, k) => `<div><span style="color:${p[1]}">&#9679;</span> ${p[0]}<b>${k === 3 ? "0.2 s" : v[k].toFixed(1) + " s"}</b></div>`).join("");
+  drawTimeline(sh);
+}
+function drawTimeline(sh) {
+  const [c, w, h] = prep($("timeline")); if (w < 20 || !sh.spd) return;
+  const pl = 26, pr = 6, pt = 6, pb = 18, W = w - pl - pr, H = h - pt - pb, top = 30;
+  const tA = sh.tl.v0, tB = sh.tl.v0 + (sh.spd.length - 1) * 0.02;
+  const X = t => pl + (t - tA) / (tB - tA) * W, Y = v => pt + H - Math.min(v, top) / top * H;
+  const bands = [[sh.tl.d, sh.tl.st, "#b48cff"], [sh.tl.st, sh.tl.a, "#59a8ff"], [sh.tl.a, -0.2, "#5fd38a"], [-0.2, 0, "#f28c28"], [0, tB, "#93a297"]];
+  bands.forEach(([a, b, col]) => { if (b > a) { c.globalAlpha = 0.18; c.fillStyle = col; c.fillRect(X(a), pt, X(b) - X(a), H); c.globalAlpha = 1; } });
+  c.strokeStyle = "#2c3830"; c.fillStyle = "#93a297"; c.font = "10px -apple-system,sans-serif"; c.lineWidth = 1;
+  [0, 15, 30].forEach(v => { c.beginPath(); c.moveTo(pl, Y(v)); c.lineTo(pl + W, Y(v)); c.stroke(); c.fillText(v, 2, Y(v) + 3); });
+  for (let t = Math.ceil(tA); t <= tB; t++) c.fillText(t + "s", X(t) - 6, h - 4);
+  c.strokeStyle = "#e9efe9"; c.lineWidth = 1.6; c.beginPath();
+  sh.spd.forEach((v, k) => { const x = X(tA + k * 0.02), y = Y(v); k ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
+  c.strokeStyle = "#f28c28"; c.lineWidth = 2; c.beginPath(); c.moveTo(X(0), pt); c.lineTo(X(0), pt + H); c.stroke();
+  c.fillStyle = "#93a297"; c.fillText("deg/s", pl + 4, pt + 10);
+}
+function drawScoreRing(score) {
+  const cv = $("scoreRing"), c = cv.getContext("2d"), W = cv.width, cx = W / 2, R = W / 2 - 16;
+  c.clearRect(0, 0, W, W); c.lineWidth = 18; c.lineCap = "round";
+  c.strokeStyle = "#2c3830"; c.beginPath(); c.arc(cx, cx, R, 0, Math.PI * 2); c.stroke();
+  c.strokeStyle = cssColor(scoreColor(score));
+  c.beginPath(); c.arc(cx, cx, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(score, 1) / 100); c.stroke();
+  c.fillStyle = "#e9efe9"; c.font = "800 72px -apple-system,sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillText(score, cx, cx + 3);
+}
+function drawTrace(sh) {
+  const [c, w, h] = prep($("trace")); if (w < 20) return;
+  if (!sh.trace) { c.fillStyle = "#93a297"; c.font = "14px -apple-system,sans-serif"; c.textAlign = "center"; c.fillText("Trace not kept for older shots", w / 2, h / 2); return; }
+  const ipd = inPerDeg();
+  let maxIn = 0;
+  const iAim = sh.iAim !== undefined ? sh.iAim : sh.iHold, iSet = sh.iSet || 0;
+  sh.trace.forEach((p, k) => { if (k >= iAim) maxIn = Math.max(maxIn, Math.hypot(p[0], p[1]) * ipd); });
+  maxIn = Math.max(maxIn, Math.hypot(sh.shotPt[0], sh.shotPt[1]) * ipd);
+  const radIn = niceRadius(maxIn * 1.15);
+  const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 8;
+  drawTarget(c, cx, cy, R, radIn);
+  $("traceScale").textContent = `${radIn}" radius at ${S.dist} yd`;
+  const P = p => [cx + p[0] * ipd / radIn * R, cy - p[1] * ipd / radIn * R];
+  c.save(); c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.clip();
+  c.lineWidth = 2.2; c.lineCap = "round"; c.lineJoin = "round";
+  for (let k = 1; k < sh.trace.length; k++) {
+    c.strokeStyle = k <= iSet ? "rgba(180,140,255,.45)" : k <= iAim ? "rgba(89,168,255,.6)" : k <= sh.iRel ? "#5fd38a" : "#f28c28";
+    const a = P(sh.trace[k - 1]), b = P(sh.trace[k]);
+    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+  }
+  const s = P(sh.shotPt);
+  c.strokeStyle = "#fff"; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(s[0] - 7, s[1] - 7); c.lineTo(s[0] + 7, s[1] + 7); c.moveTo(s[0] + 7, s[1] - 7); c.lineTo(s[0] - 7, s[1] + 7); c.stroke();
+  c.restore();
+}
+$("prevShot").onclick = () => { shotView--; renderShot(); };
+$("nextShot").onclick = () => { shotView++; renderShot(); };
+let delArm = 0;
+$("delShot").onclick = () => {
+  if (!shots.length) return;
+  if (Date.now() - delArm > 3000) { delArm = Date.now(); $("delShot").textContent = "Tap again to delete"; setTimeout(() => { $("delShot").textContent = "Delete this shot"; }, 3000); return; }
+  delArm = 0; $("delShot").textContent = "Delete this shot";
+  shots.splice(shotView, 1); saveShots(); shotView = Math.min(shotView, shots.length - 1); viewSess = null;
+  renderShot(); renderSession(); showLast(); toast("Shot deleted");
+};
+
+// A new shot has just been worked out: show it, and say it.
+function announce(sh) {
+  const info = shotInfo(shots.length - 1);
+  const busy = cal.st === "count" || cal.st === "hold" || cal.st === "letdown" || cal.st === "tip";   // the calibration is talking
+  if (!busy) {
+    if (curTab === "live") showTab("shot"); else if (curTab !== "shot") toast(`Shot ${info.n}: ${sh.score}`, 2500);
+    if (S.sound) { const extra = batSay; batSay = ""; voice.chime(sh.score); setTimeout(() => voice.say(spoken(sh, info) + extra), 300); }
+  }
+  if (curTab === "shot") { const rc = $("resultCard"); rc.classList.remove("pop"); void rc.offsetWidth; rc.classList.add("pop"); }
+  if (navigator.vibrate) navigator.vibrate(info.pb || info.bestToday ? [60, 60, 60] : 60);
+}
+
+/* ---------- session ---------- */
+function renderSession() {
+  const rs = sessionRanges(), cur = currentRange();
+  if (viewSess !== null && !rs[viewSess]) viewSess = null;
+  const r = viewSess !== null ? rs[viewSess] : cur;
+  const all = r ? shots.slice(r[0], r[1]) : [], ss = sessionShots();
+  const past = viewSess !== null && !(cur && cur[0] === r[0]);
+  $("sessBack").style.display = past ? "" : "none";
+  $("sessTitle").textContent = past ? "Older session" : "This session";
+  $("sessDate").textContent = all.length ? dayWord(all[0].t) + ", " + timeWord(all[0].t) + (timeWord(all[all.length - 1].t) !== timeWord(all[0].t) ? " to " + timeWord(all[all.length - 1].t) : "") : "starts with your next shot";
+  $("sShots").textContent = ss.length;
+  const avg = f => ss.reduce((a, s) => a + f(s), 0) / (ss.length || 1);
+  if (ss.length) {
+    const a = Math.round(avg(s => s.score));
+    $("sAvg").textContent = a; $("sAvg").style.color = scoreColor(a);
+    const b = Math.max(...ss.map(s => s.score)); $("sBest").textContent = b; $("sBest").style.color = scoreColor(b);
+    $("sWob").textContent = "\u00b1" + fmtIn(mradToIn(avg(s => s.wobMrad)));
+    $("sRel").textContent = fmtIn(mradToIn(avg(s => s.relMrad)));
+    $("sHt").innerHTML = avg(s => s.holdTime).toFixed(1) + " <small>s</small>";
+  } else ["sAvg", "sBest", "sWob", "sRel", "sHt"].forEach(id => { $(id).textContent = "--"; $(id).style.color = ""; });
+  // bests, over everything saved
+  if (shots.length) {
+    let bi = 0; shots.forEach((s, i) => { if (s.score > shots[bi].score) bi = i; });
+    const avgs = rs.filter(q => q[1] - q[0] >= 5).map(q => ({ a: mean(shots.slice(q[0], q[1]).map(s => s.score)), t: shots[q[0]].t })).sort((x, y) => y.a - x.a);
+    $("bestLine").textContent = `Best shot so far: ${shots[bi].score} (${dayWord(shots[bi].t).toLowerCase()}).` + (avgs.length ? ` Best session average: ${Math.round(avgs[0].a)} (${dayWord(avgs[0].t).toLowerCase()}).` : "");
+  } else $("bestLine").textContent = "";
+  drawTrend(ss);
+  renderConsistency(ss);
+  renderCompare();
+  $("sessBowRow").style.display = S.bows.length > 1 ? "" : "none";
+  $("sessBow").innerHTML = `<option value="all">All bows</option>` + S.bows.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join("");
+  $("sessBow").value = S.sessBow;
+  $("shotList").innerHTML = ss.slice().reverse().map((s, k) => {
+    const num = ss.length - k;
+    return `<div class="shotitem" data-i="${shots.indexOf(s)}"><div class="score-dot" style="background:${scoreColor(s.score)}">${s.score}</div>
+      <div style="flex:1"><div><b>Shot ${num}</b> <span class="muted">${timeWord(s.t)}</span></div>
+      <div class="sub">Hold &plusmn;${fmtIn(mradToIn(s.wobMrad))}  Release ${fmtIn(mradToIn(s.relMrad))}  ${s.holdTime.toFixed(1)} s</div></div><div class="muted">&#8250;</div></div>`;
+  }).join("") || `<div class="muted">${past ? "No shots from this bow in that session." : "No shots in this session yet."}</div>`;
+  $("shotList").querySelectorAll(".shotitem").forEach(el => el.onclick = () => { shotView = +el.dataset.i; showTab("shot"); });
+  $("newSess").style.display = !past && all.length ? "" : "none";
+  // every session, newest first
+  const viewedK = r ? rs.findIndex(q => q[0] === r[0]) : -1;
+  $("histList").innerHTML = rs.map((q, k) => k).reverse().filter(k => k !== viewedK).slice(0, 30).map(k => {
+    const l = shots.slice(rs[k][0], rs[k][1]), a = Math.round(mean(l.map(s => s.score))), b = Math.max(...l.map(s => s.score));
+    return `<div class="shotitem" data-k="${k}"><div class="score-dot" style="background:${scoreColor(a)}">${a}</div>
+      <div style="flex:1"><div><b>${dayWord(l[0].t)}</b> <span class="muted">${timeWord(l[0].t)}</span></div>
+      <div class="sub">${l.length} shot${l.length === 1 ? "" : "s"}, average ${a}, best ${b}</div></div><div class="muted">&#8250;</div></div>`;
+  }).join("") || '<div class="muted">Your older sessions will be listed here.</div>';
+  $("histList").querySelectorAll(".shotitem").forEach(el => el.onclick = () => {
+    const k = +el.dataset.k; viewSess = cur && k === rs.length - 1 ? null : k; renderSession(); window.scrollTo(0, 0);
+  });
+  drawProgress(rs);
+}
+function drawTrend(ss) {
+  const [c, w, h] = prep($("trend")); if (w < 20) return;
+  const pl = 28, pr = 8, pt = 8, pb = 18, W = w - pl - pr, H = h - pt - pb;
+  c.strokeStyle = "#2c3830"; c.fillStyle = "#93a297"; c.font = "11px -apple-system,sans-serif"; c.lineWidth = 1;
+  [0, 50, 100].forEach(v => { const y = pt + H - v / 100 * H; c.beginPath(); c.moveTo(pl, y); c.lineTo(pl + W, y); c.stroke(); c.fillText(v, 2, y + 4); });
+  if (!ss.length) return;
+  const n = ss.length, X = k => pl + (n === 1 ? W / 2 : k / (n - 1) * W), Y = v => pt + H - v / 100 * H;
+  c.strokeStyle = "#f28c28"; c.lineWidth = 2; c.beginPath();
+  ss.forEach((s, k) => k ? c.lineTo(X(k), Y(s.score)) : c.moveTo(X(k), Y(s.score))); c.stroke();
+  // 5 shot average
+  if (n >= 5) { c.strokeStyle = "rgba(233,239,233,.6)"; c.setLineDash([5, 4]); c.beginPath();
+    ss.forEach((s, k) => { const a = ss.slice(Math.max(0, k - 4), k + 1); const m = a.reduce((p, q) => p + q.score, 0) / a.length; k ? c.lineTo(X(k), Y(m)) : c.moveTo(X(k), Y(m)); });
+    c.stroke(); c.setLineDash([]); }
+  ss.forEach((s, k) => { c.fillStyle = cssColor(scoreColor(s.score)); c.beginPath(); c.arc(X(k), Y(s.score), n > 40 ? 2 : 3.5, 0, Math.PI * 2); c.fill(); });
+}
+function drawProgress(rs) {      // average score of the last 12 sessions, oldest on the left
+  const cv = $("progress"); cv.style.display = rs.length >= 2 ? "" : "none";
+  if (rs.length < 2) return;
+  const [c, w, h] = prep(cv); if (w < 20) return;
+  const list = rs.slice(-12).map(q => ({ a: mean(shots.slice(q[0], q[1]).map(s => s.score)), t: shots[q[0]].t }));
+  const pl = 28, pr = 8, pt = 8, pb = 18, W = w - pl - pr, H = h - pt - pb, n = list.length, bw = Math.min(34, W / n * 0.6);
+  c.strokeStyle = "#2c3830"; c.fillStyle = "#93a297"; c.font = "10px -apple-system,sans-serif"; c.lineWidth = 1; c.textAlign = "left";
+  [0, 50, 100].forEach(v => { const y = pt + H - v / 100 * H; c.beginPath(); c.moveTo(pl, y); c.lineTo(pl + W, y); c.stroke(); c.fillText(v, 2, y + 4); });
+  c.textAlign = "center";
+  list.forEach((s, k) => {
+    const x = pl + (k + 0.5) / n * W, y = pt + H - s.a / 100 * H;
+    c.fillStyle = cssColor(scoreColor(s.a)); c.fillRect(x - bw / 2, y, bw, pt + H - y);
+    c.fillStyle = "#93a297";
+    if (n <= 6 || k === 0 || k === n - 1) c.fillText(new Date(s.t).toLocaleDateString([], { month: "numeric", day: "numeric" }), x, h - 4);
+  });
+}
+$("sessBackBtn").onclick = () => { viewSess = null; renderSession(); window.scrollTo(0, 0); };
+$("newSess").onclick = () => { marks().push(Date.now()); if (!S.demo) save("marks", realMarks.slice(-300)); viewSess = null; renderSession(); toast("New session. It starts with your next shot.", 2500); };
+$("exportCsv").onclick = () => {
+  if (!shots.length) return toast("No shots to export yet");
+  const rows = [["time", "bow", "score", "hold_score", "release_score", "level_score", "follow_score", "draw_s", "settle_s", "aim_s", "cycle_s", "hold_time_s", "hold_float_in", "release_move_in", "release_dir", "release_with_float_in", "cant_deg", "bow_angle_deg", "follow_swing_deg", "gyro_creep_right_deg_s", "gyro_creep_up_deg_s", "distance_yd"]];
+  shots.forEach(s => rows.push([new Date(s.t).toISOString(), '"' + bowName(s.bow).replace(/"/g, "") + '"', s.score, s.sHold, s.sRel, s.sCant, s.sFol,
+    s.ph ? s.ph.draw : "", s.ph ? s.ph.settle : "", s.ph ? s.ph.aim : "", s.ph ? s.ph.cycle : "", s.holdTime,
+    mradToIn(s.wobMrad).toFixed(2), mradToIn(s.relMrad).toFixed(2), dirWords(s.relDx, s.relDy), s.relRawMrad === undefined ? "" : mradToIn(s.relRawMrad).toFixed(2),
+    s.cant, s.inc, s.folX, s.drift ? s.drift[0] : "", s.drift ? s.drift[1] : "", S.dist]));
+  exportText("All shots (CSV)", "anchor_shots.csv", rows.map(r => r.join(",")).join("\n"), "text/csv");
+};
+$("exportRaw").onclick = () => {
+  if (head < 10) return toast("No sensor data yet");
+  const rows = ["frame,seconds,aim_right_deg,aim_up_deg,speed_deg_s,cant_deg,bow_angle_deg,ax_g,ay_g,az_g,jolt_g,flags"];
+  const k0 = Math.max(0, head - N + 1);
+  for (let k = k0; k < head; k++) rows.push([k, ((k - head) * DT).toFixed(2), g(B.x, k).toFixed(4), g(B.y, k).toFixed(4), g(B.sp, k).toFixed(2),
+    g(B.cant, k).toFixed(2), g(B.inc, k).toFixed(2), g(B.ax, k).toFixed(3), g(B.ay, k).toFixed(3), g(B.az, k).toFixed(3), g(B.pk, k).toFixed(2), g(B.fl, k)].join(","));
+  exportText("Raw sensor data, last 10 s", "anchor_raw_" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".csv", rows.join("\n"), "text/csv");
+};
+$("sessBow").onchange = e => { S.sessBow = e.target.value; saveSettings(); renderSession(); };
+$("shareSess").onclick = () => {
+  const ss = sessionShots(); if (!ss.length) return toast("No shots to share yet");
+  const b = activeBow();
+  const out = { app: "anchor", v: 3, name: S.name || "Archer", bow: `${b.name} (${b.type}${b.dw ? ", " + b.dw + " lb" : ""})`, date: ss[0].t, dist: S.dist,
+    shots: ss.map(s => ({ t: s.t, score: s.score, wobMrad: s.wobMrad, relMrad: s.relMrad, holdTime: s.holdTime, cant: s.cant, ph: s.ph })) };
+  exportText("My session, for a friend", `anchor_${(S.name || "session").replace(/[^A-Za-z0-9]+/g, "_")}_${new Date(ss[0].t).toISOString().slice(0, 10)}.json`, JSON.stringify(out), "application/json");
+};
+$("loadFriend").onclick = () => sheet("in", "Load a friend's session", "");
+$("friendFile").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(loadFriendText).catch(() => toast("That file could not be read", 3000)).finally(() => { e.target.value = ""; });
+};
+
+/* ---------- setup ---------- */
+let editingBow = null;
+function renderBows() {
+  $("bowSel").innerHTML = S.bows.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join("");
+  $("bowSel").value = activeBow().id;
+  const b = activeBow();
+  $("bowInfo").textContent = [b.type, b.dw && b.dw + " lb", b.dl && b.dl + " in draw", b.ar && b.ar + " gr arrow", b.notes].filter(Boolean).join(", ") +
+    (b.cal.calibrated ? ". Mount calibrated." : ". Mount not calibrated yet.");
+}
+function openBow(b) {
+  editingBow = b;
+  $("bowTitle").textContent = b ? "Edit bow" : "Add a bow";
+  const v = b || { name: "", type: "Compound", dw: "", dl: "", ar: "", notes: "" };
+  $("bName").value = v.name; $("bType").value = v.type; $("bDw").value = v.dw; $("bDl").value = v.dl; $("bAr").value = v.ar; $("bNotes").value = v.notes;
+  $("bDel").style.display = b && S.bows.length > 1 ? "" : "none";
+  $("bowModal").classList.add("show");
+}
+$("bowSel").onchange = e => { useBow(e.target.value); updateSetupText(); renderSession(); guideMode = null; toast("Using " + activeBow().name); };
+$("bowEdit").onclick = () => openBow(activeBow());
+$("bowAdd").onclick = () => openBow(null);
+$("bCancel").onclick = () => $("bowModal").classList.remove("show");
+$("bSave").onclick = () => {
+  const v = { name: $("bName").value.trim() || "Bow " + (S.bows.length + 1), type: $("bType").value, dw: $("bDw").value, dl: $("bDl").value, ar: $("bAr").value, notes: $("bNotes").value.trim() };
+  if (editingBow) Object.assign(editingBow, v);
+  else { const b = Object.assign({ id: "b" + Date.now(), cal: { U: [0, 0, -1], F: [1, 0, 0], L: [0, -1, 0], calibrated: false } }, v); S.bows.push(b); useBow(b.id); guideMode = null; toast("New bow added. Calibrate the mount for it.", 3000); }
+  saveSettings(); $("bowModal").classList.remove("show"); updateSetupText(); renderSession(); renderShot();
+};
+$("bDel").onclick = () => {
+  if (!editingBow || S.bows.length < 2) return;
+  S.bows = S.bows.filter(b => b !== editingBow); useBow(S.bows[0].id); guideMode = null;
+  $("bowModal").classList.remove("show"); updateSetupText(); renderSession(); renderShot();
+};
+$("nameIn").oninput = e => { S.name = e.target.value.trim(); saveSettings(); };
+let devInfo = null, fwMarksZero = false;   // firmware 1.7 and later marks the frame where it changed the gyro zero
+function updateSetupText() {
+  renderBows(); $("nameIn").value = S.name || "";
+  $("distTxt").textContent = S.dist + " yd"; $("distIn").value = S.dist;
+  $("thrTxt").textContent = S.thr + " g"; $("thrIn").value = S.thr;
+  $("demoIn").checked = S.demo; $("connectBtn").textContent = bt.dev ? "Pick another sensor" : "Connect";
+  $("soundIn").checked = !!S.sound; $("awakeIn").checked = !!S.awake; $("awakeTxt").textContent = awake.text();
+  $("calInfo").textContent = (S.calibrated ? "Calibrated for " + activeBow().name + ". Redo it if you move the sensor." : "Not calibrated for " + activeBow().name + " yet. Until you do, left, right and level assume the sensor is mounted the standard way.") + " Each bow keeps its own calibration.";
+  $("connHelp").textContent = connText();
+  renderBattery(); renderLink();
+}
+function connText() {
+  if (PREVIEW) return IPHONE ? "Safari and Chrome on an iPhone can't use Bluetooth. Open this page in the free app Bluefy. Here it can only run the demo." : "This browser has no Bluetooth. Open this page in Chrome or Edge, or on an iPhone in the free app Bluefy. Here it can only run the demo.";
+  if (S.demo) return "The demo is running. Turn Demo mode off (further down) to use the sensor.";
+  if (connected && devInfo) return devInfo.imu === "none" || boardsDown() ? boardsHeard(boards) ? "Connected. The motion boards answer, but the sensor can't read them. That is most likely its firmware, not the wiring." : "Connected, but the sensor's motion boards do not answer. " + (boards ? boardsWhy(boards) : "Check their wires.")
+    : `Connected. Sensor: ${devInfo.imu}${devInfo.n > 1 ? ", " + devInfo.n + " chips averaged" : ""}, firmware ${devInfo.fw || "?"}.`;
+  if (phase() === "back") return "Reconnecting.";
+  return bt.dev ? `Looking for ${sensorName()}. Plug in its battery (or pick up the bow to wake it) and keep the phone close. It connects by itself.` : "Not connected. Plug in the sensor's battery (or pick up the bow to wake it), tap Connect and pick it from the list. You can stay on your own Wi-Fi.";
+}
+function setDemo(on) {
+  if (PREVIEW && !on) { $("demoIn").checked = true; toast("This browser has no Bluetooth, so it can only show the demo.", 3500); return; }
+  S.demo = !!on; applyMode();
+}
+$("distIn").oninput = e => { S.dist = +e.target.value; saveSettings(); updateSetupText(); renderShot(); renderSession(); };
+$("thrIn").oninput = e => { S.thr = +e.target.value; saveSettings(); updateSetupText(); sendCmd("thr:" + S.thr); };
+$("demoIn").onchange = e => setDemo(e.target.checked);
+$("soundIn").onchange = e => { S.sound = e.target.checked; saveSettings(); guideMode = null; if (S.sound) voice.sayNow("Sound is on."); };
+$("awakeIn").onchange = e => { S.awake = e.target.checked; saveSettings(); guideMode = null; awake.arm(); updateSetupText(); };
+$("connectBtn").onclick = btPick;
+$("conn").onclick = () => { if (!connected && !S.demo && !bt.dev) btPick(); else showTab("setup"); };
+$("calBtn").onclick = openCal;
+$("tapBar").onclick = () => { if (S.sound) voice.sayNow("Ready."); else guideMode = null; renderGuide(); };
+$("zeroBtn").onclick = () => { if (S.demo) return toast("Not needed in the demo"); if (sendCmd("zero")) toast("Keep the bow still for 2 seconds", 2500); else toast("Connect the sensor first"); };
+let clearArm = 0;
+$("clearBtn").onclick = () => {
+  const b = $("clearBtn");
+  if (Date.now() - clearArm > 4000) { clearArm = Date.now(); b.textContent = "Tap again to delete every saved shot"; setTimeout(() => { b.textContent = "Delete all saved shots"; }, 4000); return; }
+  clearArm = 0; b.textContent = "Delete all saved shots";
+  realShots = []; realMarks = []; save("shots", realShots); save("marks", realMarks);
+  if (!S.demo) shots = realShots;
+  shotView = shots.length - 1; viewSess = null; renderShot(); renderSession(); showLast(); toast("All saved shots deleted", 2500);
+};
+
+/* ---------- tabs, toast, loop ---------- */
+let curTab = "live";
+function showTab(name) {
+  curTab = name;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("show", t.id === "tab-" + name));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("sel", b.dataset.tab === name));
+  if (name === "shot") renderShot(); if (name === "session") renderSession(); if (name === "setup") updateSetupText();
+  renderGuide();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function diagText(now) {              // only when it helps: why the sensor does not count as sitting still, and a board with a bad joint
+  const m = diagMsg && now - diagAt < 8000 ? diagMsg : null; if (!m) return "";
+  let t = "";
+  if (!devStill && !devDisagree) t += ` Turn wobble ${(+m.g).toFixed(2)}, shake ${(+m.a).toFixed(3)}.` + (m.g > 0.6 || m.a >= 0.04 ? " Under 0.60 and 0.040 counts as sitting still." : "");
+  const slide = Math.hypot(creep.x, creep.y);
+  if (slide > 0.4) t += ` The zero has moved by ${slide.toFixed(1)} degrees a second. That is taken out. Two seconds lying still sets it again.`;
+  const bad = (m.miss || []).map((n, i) => [i + 1, 100 * n / Math.max(1, m.of)]).filter(x => x[1] >= 1);
+  if (m.drops) t += ` All boards dropped off the wires ${m.drops === 1 ? "once" : m.drops + " times"} since the sensor started. Check the SDA, SCL, 3V and GND joints.`;
+  if (bad.length) t += " " + bad.map(x => `Board ${x[0]} misses ${Math.round(x[1])}% of its readings.`).join(" ") + " Check the wires and joints of " + (bad.length > 1 ? "those boards." : "that board.");
+  return t;
+}
+let toastT = null;
+function toast(msg, ms = 1800) {      // above the tabs, so it never covers a score. Over an open sheet it goes to the top instead.
+  const t = $("toast"); t.textContent = msg; t.classList.toggle("low", !document.querySelector(".modal.show"));
+  t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ms);
+}
+// The first tap on the page is what lets a phone speak, beep and keep its screen on.
+let tapped = false;
+function firstTap() { if (!tapped) { tapped = true; guideMode = null; } voice.unlock(); awake.arm(); }
+// touchend and click are the events a phone accepts as a real tap for starting sound or video
+["touchend", "click", "keydown"].forEach(ev => document.addEventListener(ev, firstTap, { passive: true }));
+const needTap = () => S.sound ? !voice.spoke : (S.awake && !tapped);
+function loop() { if (curTab === "live") drawLive(); requestAnimationFrame(loop); }
+setInterval(() => {            // twice a second: data rate, battery, health checks
+  const now = performance.now();
+  if (rateAt && !S.demo) { const r = rateCount * 1000 / (now - rateAt); frameRate = frameRate > 1 && r > 1 ? frameRate * 0.5 + r * 0.5 : r; }
+  rateAt = now; rateCount = 0;
+  renderBattery();
+  awake.update();
+  renderGuide();
+  if (curTab !== "setup") return;
+  const fresh = now - lastFrameAt < 700;
+  let jolt = 0; for (let k = Math.max(0, head - 1000); k < head; k++) jolt = Math.max(jolt, g(B.pk, k));
+  $("joltTxt").textContent = fresh ? jolt.toFixed(1) + " g" : "--";
+  $("awakeTxt").textContent = awake.text(); $("connHelp").textContent = connText(); renderLink();
+  $("diag").textContent = !fresh ? "No data yet." :
+    `Data: ${Math.round(frameRate)} frames per second (should be 100). Lost: ${dropped}. ` +
+    (devDisagree ? "Sensor boards DISAGREE: one is mounted turned." : devStill ? "Sitting still, gyro zeroed." : "Moving.") + diagText(now);
+}, 500);
+// The live target takes the room that is left, so the whole Live tab fits on one screen without scrolling.
+function fitScope() { $("scope").dataset.h = clamp(window.innerHeight - 456, 220, 330); }
+fitScope();
+window.addEventListener("resize", () => { fitScope(); renderShot(); renderSession(); });
+
+setInterval(linkStep, 250);
+applyMode();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
