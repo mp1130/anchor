@@ -355,7 +355,7 @@ textarea:not([readonly]){font-size:16px;color:var(--text)}
     <div class="btns">
       <button class="btn danger" id="clearBtn">Delete all saved shots</button>
     </div>
-    <div class="sub" style="margin-top:10px">Anchor v3.0, Bluetooth. Shots and calibration are saved on this phone, inside this browser. Another browser keeps its own, so stay with one. Clearing the browser's data deletes them.</div>
+    <div class="sub" style="margin-top:10px">Anchor page 3.1, Bluetooth. Shots and calibration are saved on this phone, inside this browser. Another browser keeps its own, so stay with one. Clearing the browser's data deletes them.</div>
   </div>
 </section>
 </main>
@@ -521,7 +521,7 @@ let diagMsg = null, diagAt = -1e9;        // firmware 1.9: how much the readings
 let batMsg = null, batMsgAt = -1e9;       // battery details from firmware 1.8 and later: percent, volts, charging or not
 let batFault = "";                         // the wiring fault already shown by itself on this connection
 let batWarned = 0, batSay = "";            // the lowest warning already shown (20 or 10), and a line waiting to be spoken with the next score
-let devStill = false, devDisagree = false, lastSeq = null, dropped = 0, rateCount = 0, rateAt = 0, frameRate = 0;
+let devStill = false, devDisagree = false, lastSeq = null, dropped = 0, droppedAway = 0, rateCount = 0, rateAt = 0, frameRate = 0;
 let lastZeroIdx = 0, lastRestHint = -1e9;   // the sensor zeros its gyro only while the bow sits still for a moment
 let gapAt = 0;                // first frame after the last break in the data (connecting, or frames lost on the way)
 let lastZk = 0, prevStill = false;   // frame where the sensor last changed its gyro zero
@@ -1040,7 +1040,7 @@ function onPacket(buf) {                  // a packet of readings
     const ahead = (seq - lastSeq) | 0;
     if (ahead < 0 && ahead >= -2048) { k = Math.min(n, -ahead); o += 16 * k; }      // readings it already has
     else if (ahead > 0 && ahead < 1e6 && link.boot && passOver(seq, n)) return;
-    else { if (ahead > 0 && ahead < 1e6) dropped += ahead; freshStream(); }
+    else { if (ahead > 0 && ahead < 1e6) { dropped += ahead; if (link.away && performance.now() - link.wokeAt < 25000) droppedAway += ahead; } freshStream(); }
   }
   if (devInfo && devInfo.imu === "none") { devInfo = null; guideMode = null; updateSetupText(); }   // frames are coming, so it found its boards after all
   if (k < n) { lastSeq = (seq + n) >>> 0; if (boards) { boards = null; guideMode = null; } }
@@ -1070,7 +1070,7 @@ function onText(txt) {
   if (m.t === "hi") {
     const boot = m.boot || null, same = !!boot && boot === link.boot;
     link.restarted = !!boot && !!link.boot && !same;
-    if (!same) { lastSeq = null; link.base = null; freshStream(); creepZeroed(1e4); if (!link.boot) dropped = 0; }
+    if (!same) { lastSeq = null; link.base = null; freshStream(); creepZeroed(1e4); if (!link.boot) dropped = droppedAway = 0; }
     link.boot = boot; link.fw = parseFloat(m.fw) || 1;
     if (m.name && (!S.sensor || S.sensor.name !== m.name)) { S.sensor = { id: bt.dev ? bt.dev.id : "", name: m.name }; saveSettings(); }
     devInfo = m; fwMarksZero = link.fw >= 1.7; guideMode = null; updateSetupText();
@@ -1106,7 +1106,14 @@ let linkLog = load("links", []); if (!Array.isArray(linkLog)) linkLog = [];
 function logLink(text) { linkLog.unshift({ t: Date.now(), s: text }); linkLog = linkLog.slice(0, 12); save("links", linkLog); if (curTab === "setup") renderLink(); }
 const secs = s => s < 9.95 ? s.toFixed(1) + " s" : s < 90 ? Math.round(s) + " seconds" : Math.round(s / 60) + " minutes";
 // After a break the sensor says when and why it last started, and why the last connection ended. That tells what the break was.
+function lostPower(log) {                 // the sensor writes down a board that had forgotten its settings: P, when, which one
+  const seen = load("lostPower", []), all = (log.e || []).filter(e => e[0] === "P" && !seen.includes(link.boot + ":" + e[1])), sets = [];
+  for (const e of all) { const l = sets[sets.length - 1]; if (l && e[1] - l.at < 3) l.b.add(e[2]); else sets.push({ at: e[1], b: new Set([e[2]]) }); }
+  for (const l of sets) logLink(`Lost power for a moment: motion board ${[...l.b].sort().map(b => "S" + b).join(" and ")}, ${secs(l.at)} after the sensor started. Check its 3V and GND joints.`);
+  if (all.length) save("lostPower", [...all.map(e => link.boot + ":" + e[1]), ...seen].slice(0, 40));
+}
 function explain(log) {
+  lostPower(log);
   const m = devInfo || {}, now = performance.now(), odd = { brown: 1, crash: 1, wdt: 1, hang: 1, stuck: 1, mem: 1, radio: 1 }[m.why];
   const was = runsMsg && runsMsg.r[1] || null, bug = " Open Setup, tap Make a report for Claude and send it.";
   const why = { power: was && was[0] === "k" ? "The sensor's power was gone for a blink. The battery plug or a joint is loose." : "The sensor lost its power for a moment. Check the battery plug, the battery's joints and the charge.",
@@ -1171,6 +1178,9 @@ function runVerdict(R, brown) {           // what stands out, the most important
   const bug = n("cw"), dip = Math.max(n("b"), brown || 0), blink = n("k"), empty = n("e");
   if (bug) out.push(`The program stopped by itself ${times(bug)}. That is a mistake in the program, not in what you built. Send Claude the report below.`);
   if (dip) out.push(`The battery could not keep up ${times(dip)}. Charge it for 2 hours over USB with the battery plugged in. If it happens again after that, the battery is worn or one of its joints is bad.`);
+  const near = R.filter(r => r[6] < 128 && r[2] && r[3] && r[4]).map(r => [r[1] < 60 ? Math.max(r[2], r[3]) : Math.min(r[2], r[3]), r[4]]).filter(r => r[0] >= 125), fell = near.filter(r => r[0] - r[1] >= 20).sort((a, b) => b[0] - b[1] - a[0] + a[1]);
+  const cut = old.filter(r => "pk".includes(r[0]) && r[1] < 60 && r[3] >= 125).length, loose = fell.length > 1 || (fell[0] && fell[0][0] - fell[0][1] >= 40);
+  if (loose) out.push(`The battery's voltage fell away for a moment in ${fell.length} of the last ${near.length} runs, at worst from ${runV(fell[0][0]).toFixed(2)} to ${runV(fell[0][1]).toFixed(2)} V. A charged battery does not do that by itself: its plug or one of its joints makes poor contact.` + (cut > 2 ? ` The power also went away ${times(cut)} within 10 minutes of switching on. If that was not you unplugging it, it is the same bad contact.` : ""));
   if (blink) out.push(`The power was gone for a blink ${times(blink)}. The battery plug or one of its joints lets go for a moment. (Pressing R on the chip looks the same.)`);
   const best = R.map(runHours).filter(Boolean).sort((a, b) => b.used - a.used)[0];
   if (best && best.h < 5) out.push(`At this pace a full battery lasts about ${best.h < 1.5 ? Math.round(best.h * 60) + " minutes" : best.h.toFixed(1) + " hours"}. A good one of 700 mAh should last 8 hours or more, so this one is worn or never gets full.`);
@@ -1179,6 +1189,12 @@ function runVerdict(R, brown) {           // what stands out, the most important
   if (!out.length && last && last[0] === "p" && last[3]) out.push(`The last run ended because the power went away, with the battery at ${Math.round(runPct(last[3]))}%. That is normal when you unplug it. If you did not, the plug is loose or the battery switched itself off.`);
   if (!out.length) out.push(old.length ? `No crash and no trouble with the power in the last ${old.length === 1 ? "run" : old.length + " runs"}.` : "This is the first run it has written down. Nothing has gone wrong so far.");
   if (best && best.h >= 5 && best.h <= 60) out.push(`A full battery lasts about ${Math.round(best.h)} hours at this pace.`);
+  return out;
+}
+function wiresVerdict() {                 // the same wire letting go again and again
+  const day = linkLog.filter(e => Date.now() - e.t < 864e5), n = w => day.filter(e => e.s.includes(`The ${w} wire is open`)).length, out = [];
+  for (const [w, p] of [["SDA", "D4"], ["SCL", "D5"]]) if (n(w) > 1) out.push(`The ${w} wire let go ${times(n(w))} in the last day. Solder it again at pin ${p}, at the ${w} pad and at the sensor boards.`);
+  if (day.some(e => e.s.startsWith("Lost power for a moment"))) out.push("Some motion boards lost their power for a moment. Solder 3V and GND again where they reach the sensor boards.");
   return out;
 }
 const RUN_END = { p: "the power went away", k: "the power was gone for a blink", b: "the battery could not keep up", c: "the program crashed", w: "the program got stuck", e: "the battery was empty", r: "a computer restarted it" };
@@ -1190,12 +1206,14 @@ function renderRuns() {
   const on = !!runsMsg && !PREVIEW && !S.demo; $("runCard").style.display = on ? "" : "none"; if (!on) return;
   const R = runsMsg.r.map(r => r.slice());
   if (connected && diagMsg && devInfo && diagMsg.up !== undefined) R[0][1] = Math.max(R[0][1], Math.floor(((devInfo.why === "nap" || devInfo.why === "fresh" ? devInfo.ran : 0) + diagMsg.up) / 10));      // what it said when this page connected is old by now
-  $("runWhy").textContent = runVerdict(R, runsMsg.brown).join(" ");
+  $("runWhy").textContent = [...runVerdict(R, runsMsg.brown), ...wiresVerdict()].join(" ");
   $("runList").innerHTML = ""; R.forEach((r, i) => { const p = document.createElement("div"); p.textContent = runText(r, i); $("runList").appendChild(p); });
 }
 $("reportBtn").onclick = () => {          // everything the sensor and this page know, as text to paste into a chat
-  const make = lines => exportText("Report for Claude", "anchor_report.txt", ["Anchor report " + new Date().toString().slice(0, 21), runsMsg ? runVerdict(runsMsg.r, runsMsg.brown).join(" ") : "", ...lines, `Now: ${phase()}, sensor ${S.sensor ? S.sensor.name : "not picked yet"}, readings lost ${dropped}`, "Bluetooth trouble:", ...(bt.errs.length ? bt.errs : ["none"]), "What this phone saw:",
-    ...linkLog.map(e => new Date(e.t).toString().slice(4, 21) + "  " + e.s), navigator.userAgent].join("\n"), "text/plain");
+  const b = activeBow(), pack = (a, f) => (a || []).map(v => Math.round(v * f)).join(" ");      // the aim path in 1/100 degree, the speed in whole degrees a second
+  const mine = realShots.slice(-60).map(q => { const { trace, spd, ...r } = q; if (trace) { r.tx = pack(trace.map(p => p[0]), 100); r.ty = pack(trace.map(p => p[1]), 100); } if (spd) r.sp = pack(spd, 1); return JSON.stringify(r); });
+  const make = lines => exportText("Report for Claude", "anchor_report.txt", ["Anchor report " + new Date().toString().slice(0, 21) + ", page 3.1", runsMsg ? [...runVerdict(runsMsg.r, runsMsg.brown), ...wiresVerdict()].join(" ") : "", ...lines, `Now: ${phase()}, sensor ${S.sensor ? S.sensor.name : "not picked yet"}, readings lost ${dropped - droppedAway}, and ${droppedAway} while the page was off the screen`, "Bluetooth trouble:", ...(bt.errs.length ? bt.errs : ["none"]), "What this phone saw:",
+    ...linkLog.map(e => new Date(e.t).toString().slice(4, 21) + "  " + e.s), navigator.userAgent, "Settings: " + JSON.stringify({ dist: S.dist, thr: S.thr, bow: { type: b.type, dw: b.dw, dl: b.dl, ar: b.ar, cal: b.cal } }), `Shots: the last ${mine.length} of ${realShots.length}`, ...mine].join("\n"), "text/plain");
   const known = () => [devInfo, batMsg, diagMsg, runsMsg, lastLog].filter(Boolean).map(m => JSON.stringify(m));
   make(known());
 };
@@ -1206,7 +1224,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) { hiddenAt = Date.now(); return; }
   const gone = hiddenAt ? (Date.now() - hiddenAt) / 1000 : 0; hiddenAt = 0;
   if (!S.demo && !PREVIEW && everConnected) {
-    link.hidden = gone;
+    link.hidden = gone; link.away = gone > 5;
     if (gone > 5) {
       tapped = false; voice.spoke = false; guideMode = null;      // sound and screen-on may need a new tap after that
     }
@@ -2223,7 +2241,7 @@ setInterval(() => {            // twice a second: data rate, battery, health che
   $("joltTxt").textContent = fresh ? jolt.toFixed(1) + " g" : "--";
   $("awakeTxt").textContent = awake.text(); $("connHelp").textContent = connText(); renderLink();
   $("diag").textContent = !fresh ? "No data yet." :
-    `Data: ${Math.round(frameRate)} frames per second (should be 100). Lost: ${dropped}. ` +
+    `Data: ${Math.round(frameRate)} frames per second (should be 100). Lost: ${dropped - droppedAway}. ` + (droppedAway ? `Not recorded while this page was off the screen: ${Math.round(droppedAway / 100)} s. ` : "") +
     (devDisagree ? "Sensor boards DISAGREE: one is mounted turned." : devStill ? "Sitting still, gyro zeroed." : "Moving.") + diagText(now);
 }, 500);
 // The live target takes the room that is left, so the whole Live tab fits on one screen without scrolling.
