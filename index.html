@@ -241,6 +241,7 @@ textarea:not([readonly]){font-size:16px;color:var(--text)}
     <div class="sub" id="bestLine" style="margin-top:10px"></div>
     <div class="fld" id="sessBowRow" style="margin:10px 0 0;display:none"><label for="sessBow">Show shots from</label><select id="sessBow"></select></div>
   </div>
+  <div class="card guide" id="angleNote" style="display:none"></div>
   <div class="card">
     <div class="label">Score by shot</div>
     <canvas id="trend" height="150"></canvas>
@@ -272,8 +273,9 @@ textarea:not([readonly]){font-size:16px;color:var(--text)}
     <div id="compareBox" style="margin-top:12px"></div>
   </div>
   <div class="btns">
+    <button class="btn" id="reportBtn2">Send everything to Claude</button>
     <button class="btn sec" id="exportCsv">Export all shots (CSV)</button>
-    <button class="btn sec" id="exportRaw">Export raw sensor data (last 10 s)</button>
+    <button class="btn sec" id="exportRaw">Export raw sensor data (last 20 s)</button>
   </div>
 </section>
 
@@ -355,7 +357,7 @@ textarea:not([readonly]){font-size:16px;color:var(--text)}
     <div class="btns">
       <button class="btn danger" id="clearBtn">Delete all saved shots</button>
     </div>
-    <div class="sub" style="margin-top:10px">Anchor page 3.1, Bluetooth. Shots and calibration are saved on this phone, inside this browser. Another browser keeps its own, so stay with one. Clearing the browser's data deletes them.</div>
+    <div class="sub" style="margin-top:10px">Anchor page 3.2, Bluetooth. Shots and calibration are saved on this phone, inside this browser. Another browser keeps its own, so stay with one. Clearing the browser's data deletes them.</div>
   </div>
 </section>
 </main>
@@ -419,7 +421,8 @@ textarea:not([readonly]){font-size:16px;color:var(--text)}
 "use strict";
 /* ---------- constants ---------- */
 const DT = 0.01;              // seconds per frame (sensor sends 100 frames per second)
-const N = 1024;               // frames kept in memory (about 10 s)
+const N = 2048;               // frames kept in memory (about 20 s)
+const LOOK = 1500;            // how far back a shot is looked at: 15 s from the start of the draw
 const HOLD_THR = 2.5;           // deg/s; slower than this counts as holding on target
 const R2D = 180 / Math.PI, D2R = Math.PI / 180;
 const $ = id => document.getElementById(id);
@@ -644,7 +647,7 @@ const SETTLE_THR = 12;          // deg/s; faster than this is drawing, slower is
 const BUMP_THR = 12;            // deg/s; a jolt while the bow was still moving this fast is a bump, not a shot
 function analyzeShot(s) {
   if (head - s > N - 650) return;                 // too old, data overwritten
-  const lim = Math.max(s - 600, head - N + 25, gapAt + 21);
+  const lim = Math.max(s - LOOK, head - N + 25, gapAt + 21);
   if (s - lim < 80) { toast("That shot came right after connecting, so it was not counted", 3500); return; }
   const rel0 = s - 22, { sx, sy, hs } = findHold(rel0, lim), SP = k => speedAt(k, sx, sy);
   let vmin = 1e9;
@@ -701,12 +704,13 @@ function analyzeShot(s) {
   const ti = k => Math.max(0, Math.floor((k - t0) / 2));
   // movement speed through the whole shot, for the timeline
   const v0 = Math.max(ds - 50, lim), spd = [];
-  for (let k = v0; k <= s + 99; k += 2) spd.push(Math.round(Math.min(SP(k), 99) * 10) / 10);
+  const fine = s - v0 > 700 ? 1 : 10;             // a long one takes more room, so it is kept in whole degrees
+  for (let k = v0; k <= s + 99; k += 2) spd.push(Math.round(Math.min(SP(k), 99) * fine) / fine);
   const shot = makeShot({ holdTime, shortHold, wobDeg, rx, ry, relFloat, cant, inc, fx, fy, trace, drift: [bx * 100, by * 100],
     iSet: ti(st), iAim: ti(hs), iRel: ti(s - 20), shotPt: [X(s - 2) - mx, Y(s - 2) - my],
     ph: { draw: +((st - ds) * DT).toFixed(2), settle: +((hs - st) * DT).toFixed(2), aim: +(Math.max(0, s - 20 - hs) * DT).toFixed(2), cycle: +((s - ds) * DT).toFixed(2) },
     tl: { v0: +((v0 - s) * DT).toFixed(2), d: +((ds - s) * DT).toFixed(2), st: +((st - s) * DT).toFixed(2), a: +((hs - s) * DT).toFixed(2) }, spd });
-  shots.push(shot); saveShots(); weak = null;
+  shots.push(shot); saveShots(); weak = null; keepRaw(s, shot.t);
   if (S.demo && demoShots.length > 200) demoShots.splice(0, demoShots.length - 200);
   lastActiveAt = performance.now();
   viewSess = null; shotView = shots.length - 1;
@@ -719,6 +723,16 @@ function analyzeShot(s) {
   }
 }
 
+// The readings themselves around the newest ten shots, 4 s before to 1 s after, so the scoring can be checked against them.
+let raws = load("raws", []); if (!Array.isArray(raws)) raws = [];
+function keepRaw(s, t) {
+  if (S.demo) return;
+  const k0 = Math.max(s - 400, head - N + 1, gapAt), k1 = Math.min(s + 100, head - 1), row = (a, f, from = k0, to = k1, z = 0) => { const o = []; for (let k = from; k <= to; k++) o.push(Math.round((g(a, k) - z) * f)); return o.join(" "); };
+  const j0 = Math.max(k0, s - 30), j1 = Math.min(k1, s + 60);      // x, y in 1/1000 degree from where they were at the shot, angles in 1/100, the jolt in 1/10 g, the pull in 1/1000 g
+  raws.push({ t: "raw", shot: t, from: k0 - s, x: row(B.x, 1000, k0, k1, g(B.x, s)), y: row(B.y, 1000, k0, k1, g(B.y, s)), inc: row(B.inc, 100), cant: row(B.cant, 100), pk: row(B.pk, 10), fl: row(B.fl, 1, j0, j1), jfrom: j0 - s, ax: row(B.ax, 1000, j0, j1), ay: row(B.ay, 1000, j0, j1), az: row(B.az, 1000, j0, j1), creep: [+creep.x.toFixed(3), +creep.y.toFixed(3), Math.round(creep.t)] });
+  raws = raws.slice(-10);
+  while (raws.length) { try { localStorage.setItem("anchor.raws", JSON.stringify(raws)); return; } catch (e) { raws.shift(); } }
+}
 function makeShot(m) {
   const wm = m.wobDeg * D2R * 1000;               // milliradians
   const raw = Math.hypot(m.rx, m.ry) * D2R * 1000;                 // all the movement in the last 0.2 s
@@ -1209,11 +1223,12 @@ function renderRuns() {
   $("runWhy").textContent = [...runVerdict(R, runsMsg.brown), ...wiresVerdict()].join(" ");
   $("runList").innerHTML = ""; R.forEach((r, i) => { const p = document.createElement("div"); p.textContent = runText(r, i); $("runList").appendChild(p); });
 }
+$("reportBtn2").onclick = () => $("reportBtn").onclick();
 $("reportBtn").onclick = () => {          // everything the sensor and this page know, as text to paste into a chat
   const b = activeBow(), pack = (a, f) => (a || []).map(v => Math.round(v * f)).join(" ");      // the aim path in 1/100 degree, the speed in whole degrees a second
-  const mine = realShots.slice(-60).map(q => { const { trace, spd, ...r } = q; if (trace) { r.tx = pack(trace.map(p => p[0]), 100); r.ty = pack(trace.map(p => p[1]), 100); } if (spd) r.sp = pack(spd, 1); return JSON.stringify(r); });
-  const make = lines => exportText("Report for Claude", "anchor_report.txt", ["Anchor report " + new Date().toString().slice(0, 21) + ", page 3.1", runsMsg ? [...runVerdict(runsMsg.r, runsMsg.brown), ...wiresVerdict()].join(" ") : "", ...lines, `Now: ${phase()}, sensor ${S.sensor ? S.sensor.name : "not picked yet"}, readings lost ${dropped - droppedAway}, and ${droppedAway} while the page was off the screen`, "Bluetooth trouble:", ...(bt.errs.length ? bt.errs : ["none"]), "What this phone saw:",
-    ...linkLog.map(e => new Date(e.t).toString().slice(4, 21) + "  " + e.s), navigator.userAgent, "Settings: " + JSON.stringify({ dist: S.dist, thr: S.thr, bow: { type: b.type, dw: b.dw, dl: b.dl, ar: b.ar, cal: b.cal } }), `Shots: the last ${mine.length} of ${realShots.length}`, ...mine].join("\n"), "text/plain");
+  const mine = realShots.slice(-40).map(q => { const { trace, spd, ...r } = q; if (trace) { r.tx = pack(trace.map(p => p[0]), 100); r.ty = pack(trace.map(p => p[1]), 100); } if (spd) r.sp = pack(spd, 1); return JSON.stringify(r); });
+  const make = lines => exportText("Report for Claude", "anchor_report.txt", ["Anchor report " + new Date().toString().slice(0, 21) + ", page 3.2", runsMsg ? [...runVerdict(runsMsg.r, runsMsg.brown), ...wiresVerdict()].join(" ") : "", ...lines, `Now: ${phase()}, sensor ${S.sensor ? S.sensor.name : "not picked yet"}, readings lost ${dropped - droppedAway}, and ${droppedAway} while the page was off the screen`, "Bluetooth trouble:", ...(bt.errs.length ? bt.errs : ["none"]), "What this phone saw:",
+    ...linkLog.map(e => new Date(e.t).toString().slice(4, 21) + "  " + e.s), navigator.userAgent, "Settings: " + JSON.stringify({ dist: S.dist, thr: S.thr, bow: { type: b.type, dw: b.dw, dl: b.dl, ar: b.ar, cal: b.cal } }), `Shots: the last ${mine.length} of ${realShots.length}`, ...mine, `Readings around the last ${raws.length} shots`, ...raws.map(r => JSON.stringify(r))].join("\n"), "text/plain");
   const known = () => [devInfo, batMsg, diagMsg, runsMsg, lastLog].filter(Boolean).map(m => JSON.stringify(m));
   make(known());
 };
@@ -1924,7 +1939,7 @@ function renderPhases(sh) {
   $("phaseCard").style.display = sh.ph ? "" : "none";
   if (!sh.ph) return;
   const v = [sh.ph.draw, sh.ph.settle, sh.ph.aim, 0.2], tot = v.reduce((a, b) => a + b, 0) || 1;
-  $("cycleTxt").textContent = sh.ph.cycle.toFixed(1) + " s from draw to shot";
+  $("cycleTxt").textContent = (sh.ph.cycle > LOOK / 100 - 0.1 ? LOOK / 100 + " s or more" : sh.ph.cycle.toFixed(1) + " s") + " from draw to shot";
   $("phaseBar").innerHTML = PH.map((p, k) => `<i style="flex:${Math.max(v[k], 0.05) / tot};background:${p[1]}">${v[k] / tot > 0.14 ? p[0] : ""}</i>`).join("");
   $("phaseLegend").innerHTML = PH.map((p, k) => `<div><span style="color:${p[1]}">&#9679;</span> ${p[0]}<b>${k === 3 ? "0.2 s" : v[k].toFixed(1) + " s"}</b></div>`).join("");
   drawTimeline(sh);
@@ -1938,7 +1953,7 @@ function drawTimeline(sh) {
   bands.forEach(([a, b, col]) => { if (b > a) { c.globalAlpha = 0.18; c.fillStyle = col; c.fillRect(X(a), pt, X(b) - X(a), H); c.globalAlpha = 1; } });
   c.strokeStyle = "#2c3830"; c.fillStyle = "#93a297"; c.font = "10px -apple-system,sans-serif"; c.lineWidth = 1;
   [0, 15, 30].forEach(v => { c.beginPath(); c.moveTo(pl, Y(v)); c.lineTo(pl + W, Y(v)); c.stroke(); c.fillText(v, 2, Y(v) + 3); });
-  for (let t = Math.ceil(tA); t <= tB; t++) c.fillText(t + "s", X(t) - 6, h - 4);
+  const step = tB - tA > 9 ? 2 : 1; for (let t = Math.ceil(tA / step) * step; t <= tB; t += step) c.fillText(t + "s", X(t) - 6, h - 4);
   c.strokeStyle = "#e9efe9"; c.lineWidth = 1.6; c.beginPath();
   sh.spd.forEach((v, k) => { const x = X(tA + k * 0.02), y = Y(v); k ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
   c.strokeStyle = "#f28c28"; c.lineWidth = 2; c.beginPath(); c.moveTo(X(0), pt); c.lineTo(X(0), pt + H); c.stroke();
@@ -2002,6 +2017,12 @@ function announce(sh) {
 }
 
 /* ---------- session ---------- */
+function angleNote(ss) {                  // one target from one spot is always at the same bow angle
+  const last = ss[ss.length - 1], a = ss.filter(s => s.bow === last.bow && !s.shortHold && Math.abs(s.cant) < 10).map(s => s.inc).sort((p, q) => p - q), n = a.length;
+  if (S.demo || n < 6) return "";
+  const at = p => { const i = p * (n - 1), k = Math.floor(i); return a[k] + (i - k) * ((k + 1 < n ? a[k + 1] : a[k]) - a[k]); }, w = v => `${Math.abs(v).toFixed(1)}&deg; ${v < 0 ? "downhill" : "uphill"}`;
+  return at(0.9) - at(0.1) < 2 ? "" : `<b>Is the sensor box tight?</b><div class="sub" style="margin-top:4px">The bow angle went from ${w(a[0])} to ${w(a[n - 1])} in this session. If you shot at one target from one spot, it should stay about the same, so the box has moved on the bow. Check its screws and the stabilizer, then calibrate again. If you changed targets, this is normal.</div>`;
+}
 function renderSession() {
   const rs = sessionRanges(), cur = currentRange();
   if (viewSess !== null && !rs[viewSess]) viewSess = null;
@@ -2027,6 +2048,7 @@ function renderSession() {
     const avgs = rs.filter(q => q[1] - q[0] >= 5).map(q => ({ a: mean(shots.slice(q[0], q[1]).map(s => s.score)), t: shots[q[0]].t })).sort((x, y) => y.a - x.a);
     $("bestLine").textContent = `Best shot so far: ${shots[bi].score} (${dayWord(shots[bi].t).toLowerCase()}).` + (avgs.length ? ` Best session average: ${Math.round(avgs[0].a)} (${dayWord(avgs[0].t).toLowerCase()}).` : "");
   } else $("bestLine").textContent = "";
+  { const t = ss.length ? angleNote(ss) : ""; $("angleNote").innerHTML = t; $("angleNote").style.display = t ? "" : "none"; }
   drawTrend(ss);
   renderConsistency(ss);
   renderCompare();
@@ -2102,7 +2124,7 @@ $("exportRaw").onclick = () => {
   const k0 = Math.max(0, head - N + 1);
   for (let k = k0; k < head; k++) rows.push([k, ((k - head) * DT).toFixed(2), g(B.x, k).toFixed(4), g(B.y, k).toFixed(4), g(B.sp, k).toFixed(2),
     g(B.cant, k).toFixed(2), g(B.inc, k).toFixed(2), g(B.ax, k).toFixed(3), g(B.ay, k).toFixed(3), g(B.az, k).toFixed(3), g(B.pk, k).toFixed(2), g(B.fl, k)].join(","));
-  exportText("Raw sensor data, last 10 s", "anchor_raw_" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".csv", rows.join("\n"), "text/csv");
+  exportText("Raw sensor data, last 20 s", "anchor_raw_" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + ".csv", rows.join("\n"), "text/csv");
 };
 $("sessBow").onchange = e => { S.sessBow = e.target.value; saveSettings(); renderSession(); };
 $("shareSess").onclick = () => {
@@ -2189,7 +2211,7 @@ $("clearBtn").onclick = () => {
   const b = $("clearBtn");
   if (Date.now() - clearArm > 4000) { clearArm = Date.now(); b.textContent = "Tap again to delete every saved shot"; setTimeout(() => { b.textContent = "Delete all saved shots"; }, 4000); return; }
   clearArm = 0; b.textContent = "Delete all saved shots";
-  realShots = []; realMarks = []; save("shots", realShots); save("marks", realMarks);
+  realShots = []; realMarks = []; raws = []; save("shots", realShots); save("marks", realMarks); save("raws", raws);
   if (!S.demo) shots = realShots;
   shotView = shots.length - 1; viewSess = null; renderShot(); renderSession(); showLast(); toast("All saved shots deleted", 2500);
 };
